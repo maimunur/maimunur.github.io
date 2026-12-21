@@ -135,7 +135,7 @@ header{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:b
 .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:25px 28px;margin:24px 0 0;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 10px 35px rgba(15,35,72,.045)}.trust-strip div{display:grid;gap:3px}.trust-strip strong{font-size:.92rem}.trust-strip span{font-size:.78rem;color:var(--mute);line-height:1.45}
 .sec{padding-top:clamp(82px,10vw,128px)}.sec h2{max-width:19ch;font-size:clamp(2.15rem,4.3vw,3.55rem);letter-spacing:-.055em;line-height:1.06}.sub{font-size:1.06rem;line-height:1.7;margin-top:18px;max-width:62ch}.svc{gap:48px 36px;margin-top:46px}.svc article{padding:0 0 4px;min-width:0}.svc img{aspect-ratio:1.52;object-fit:cover;border-radius:18px;box-shadow:0 12px 32px rgba(10,31,68,.07);transition:transform .35s,box-shadow .35s}.svc article:hover img{transform:translateY(-5px);box-shadow:0 20px 42px rgba(10,31,68,.13)}.svc h3{font-size:1.45rem;letter-spacing:-.035em}.svc p{font-size:.98rem;line-height:1.7}
 .case{grid-template-columns:minmax(170px,4fr) 8fr;gap:clamp(24px,5vw,64px);padding:42px 0}.big{font-size:clamp(3.3rem,7vw,5.4rem);letter-spacing:-.07em}.case h3{font-size:1.35rem;letter-spacing:-.035em}.case p{font-size:.98rem;line-height:1.7}.shot img{border-radius:16px;box-shadow:var(--shadow)}.note{padding:14px 18px;background:var(--bg2);border-radius:12px;line-height:1.6}
-.framework{padding-bottom:4px}.framework-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:42px}.framework-grid article{padding:22px 18px 24px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 8px 24px rgba(15,35,72,.035);transition:transform .25s,border-color .25s}.framework-grid article:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}.framework-grid article>span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--acc) 11%,var(--card));color:var(--acc);font-weight:800;font-size:.82rem}.framework-grid h3{font-size:1.1rem;margin-top:22px;letter-spacing:-.03em}.framework-grid p{font-size:.88rem;color:var(--mute);line-height:1.6;margin-top:8px}
+.framework{padding-bottom:4px}.framework-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:42px}.framework-grid article{padding:22px 18px 24px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 8px 24px rgba(15,35,72,.035);transition:transform .25s,border-color .25s}.framework-grid article:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}.framework-grid .framework-top>span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--acc) 11%,var(--card));color:var(--acc);font-weight:800;font-size:.82rem}.framework-grid h3{font-size:1.1rem;margin-top:22px;letter-spacing:-.03em}.framework-grid p{font-size:.88rem;color:var(--mute);line-height:1.6;margin-top:8px}
 .about{gap:clamp(34px,7vw,86px)}.about img{border-radius:24px;box-shadow:var(--shadow);max-width:430px}.about h2{max-width:15ch}.about p{font-size:1rem;line-height:1.8}.steps{gap:24px;margin-top:46px}.steps>div{padding:26px 24px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.steps>div::before{box-shadow:0 6px 16px rgba(49,91,255,.2)}.steps h3{font-size:1.28rem}.steps p{font-size:.95rem;line-height:1.7}
 #faq .split{gap:clamp(30px,6vw,76px)}details{padding:24px 0}summary{font-size:1.12rem;line-height:1.4}details p{font-size:.96rem;line-height:1.75}
 .cta{margin-top:clamp(88px,11vw,140px);border-radius:28px;padding:clamp(34px,6vw,78px);background:radial-gradient(ellipse at 90% 0%,rgba(123,184,224,.2),transparent 48%),linear-gradient(135deg,#0a1f44,#101b31);box-shadow:0 24px 65px rgba(10,31,68,.18);color:#f7faff}.cta h2{max-width:17ch;font-size:clamp(2.2rem,4.5vw,3.8rem);letter-spacing:-.055em}.cta p{font-size:1.05rem;line-height:1.7;max-width:56ch}.cta .eyebrow{color:#91c9ef}.cta .btn.y{background:#fff;color:#0a1f44}.cta .btn.o{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.04)}.cta .socs p{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.cta .socs .btn{font-size:.83rem;padding:.55rem 1rem}
@@ -145,6 +145,58 @@ footer{padding-top:42px;padding-bottom:56px;font-size:.84rem}
 @media(max-width:860px){.herotop{grid-template-columns:1fr;gap:34px}.stat{max-width:650px}.framework-grid{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}.trust-strip{margin-top:18px}.sec{padding-top:84px}}
 @media(max-width:560px){body{font-size:15.5px}.nav{height:66px}.hero{padding-top:56px}.herotop h1{font-size:clamp(2.8rem,13vw,4.2rem)}.lede{font-size:1.02rem}.hero .acts .btn{width:100%;text-align:center}.serpbox{margin-top:44px;padding:12px;border-radius:17px}.demo-label{font-size:.62rem}.serp{height:calc(5*82px)}.row{height:74px;grid-template-columns:20px 78px 1fr;gap:8px;padding:7px}.row strong{font-size:.82rem}.row small{font-size:.7rem}.trust-strip{padding:18px;gap:16px}.trust-strip strong{font-size:.83rem}.trust-strip span{font-size:.72rem}.framework-grid{grid-template-columns:1fr}.framework-grid article{padding:20px}.case{grid-template-columns:1fr;gap:12px;padding:32px 0}.big{font-size:3.5rem}.steps{grid-template-columns:1fr;gap:14px}.steps>div{padding:22px}.about{grid-template-columns:1fr}.about img{max-width:300px}.cta{border-radius:22px;margin-top:84px}.cta .acts .btn{width:100%;text-align:center}.cta .socs .acts{gap:8px}.cta .socs .btn{width:auto}footer{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.svc img,.framework-grid article,.btn,#th,.stat,.chips div{transition:none!important}.stat:before,.sh b:before{animation:none!important}.ln,.ar,.dot{animation:none!important;stroke-dashoffset:0;opacity:1}}
+
+
+/* Cohesive premium icon system: shared ultramarine linework and soft-tint surfaces */
+.framework-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.process-icon,.principle-icon{display:grid;place-items:center;flex:0 0 auto;width:42px;height:42px;border-radius:14px;color:#315bff;background:linear-gradient(145deg,#f0f3ff,#e8edff);border:1px solid rgba(49,91,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 5px 14px rgba(49,91,255,.07)}
+.process-icon svg,.principle-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.framework-grid article>h3{margin-top:20px}
+.framework-grid article:hover .process-icon,.trust-strip>div:hover .principle-icon{background:linear-gradient(145deg,#e7edff,#dce5ff);box-shadow:0 8px 20px rgba(49,91,255,.14);transform:translateY(-2px)}
+.process-icon,.principle-icon{transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.trust-strip>div{display:flex;align-items:center;gap:13px;min-width:0}
+.trust-strip .principle-icon{width:40px;height:40px;border-radius:13px}
+.trust-strip .principle-copy{display:grid;gap:3px;min-width:0}
+.trust-strip strong{font-size:.92rem;line-height:1.25}
+.trust-strip .principle-copy>span{font-size:.78rem;color:var(--mute);line-height:1.45}
+@media(max-width:560px){.framework-top{margin-bottom:2px}.process-icon{width:40px;height:40px}.trust-strip>div{align-items:flex-start;gap:10px}.trust-strip .principle-icon{width:36px;height:36px;border-radius:11px}.trust-strip .principle-icon svg{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){.process-icon,.principle-icon{transition:none}}
+
+
+/* Premium multicolor icon accents — coordinated with the ultramarine brand palette */
+.framework-grid article:nth-child(1) .process-icon,.trust-strip>div:nth-child(1) .principle-icon{color:#4169E1;background:linear-gradient(145deg,#F0F4FF 0%,#E2EAFF 100%);border-color:rgba(65,105,225,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px rgba(65,105,225,.12)}
+.framework-grid article:nth-child(2) .process-icon,.trust-strip>div:nth-child(2) .principle-icon{color:#8056D9;background:linear-gradient(145deg,#F6F1FF 0%,#EDE4FF 100%);border-color:rgba(128,86,217,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px rgba(128,86,217,.12)}
+.framework-grid article:nth-child(3) .process-icon,.trust-strip>div:nth-child(3) .principle-icon{color:#159AAB;background:linear-gradient(145deg,#EAFBFC 0%,#D9F3F5 100%);border-color:rgba(21,154,171,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px rgba(21,154,171,.12)}
+.framework-grid article:nth-child(4) .process-icon,.trust-strip>div:nth-child(4) .principle-icon{color:#D28A2E;background:linear-gradient(145deg,#FFF8EB 0%,#FCECCF 100%);border-color:rgba(210,138,46,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px rgba(210,138,46,.12)}
+.framework-grid article:nth-child(5) .process-icon{color:#27966C;background:linear-gradient(145deg,#ECFAF3 0%,#DDF3E8 100%);border-color:rgba(39,150,108,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px rgba(39,150,108,.12)}
+.framework-grid article:nth-child(1):hover .process-icon,.trust-strip>div:nth-child(1):hover .principle-icon{background:linear-gradient(145deg,#E6EDFF,#D5E1FF);box-shadow:0 9px 22px rgba(65,105,225,.2)}
+.framework-grid article:nth-child(2):hover .process-icon,.trust-strip>div:nth-child(2):hover .principle-icon{background:linear-gradient(145deg,#EFE6FF,#E2D5FF);box-shadow:0 9px 22px rgba(128,86,217,.2)}
+.framework-grid article:nth-child(3):hover .process-icon,.trust-strip>div:nth-child(3):hover .principle-icon{background:linear-gradient(145deg,#DDF7F8,#C9EEF1);box-shadow:0 9px 22px rgba(21,154,171,.2)}
+.framework-grid article:nth-child(4):hover .process-icon,.trust-strip>div:nth-child(4):hover .principle-icon{background:linear-gradient(145deg,#FFF1D8,#F9E2B5);box-shadow:0 9px 22px rgba(210,138,46,.2)}
+.framework-grid article:nth-child(5):hover .process-icon{background:linear-gradient(145deg,#DFF6E9,#CBEEDB);box-shadow:0 9px 22px rgba(39,150,108,.2)}
+
+
+/* Three-step audit cards: premium coordinated multicolor number badges */
+.steps>div:nth-child(1)::before{color:#4169E1;background:linear-gradient(145deg,#F0F4FF 0%,#E2EAFF 100%);border:1px solid rgba(65,105,225,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 7px 18px rgba(65,105,225,.16)}
+.steps>div:nth-child(2)::before{color:#8056D9;background:linear-gradient(145deg,#F6F1FF 0%,#EDE4FF 100%);border:1px solid rgba(128,86,217,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 7px 18px rgba(128,86,217,.16)}
+.steps>div:nth-child(3)::before{color:#159AAB;background:linear-gradient(145deg,#EAFBFC 0%,#D9F3F5 100%);border:1px solid rgba(21,154,171,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 7px 18px rgba(21,154,171,.16)}
+.steps>div:nth-child(1):hover::before{box-shadow:0 10px 24px rgba(65,105,225,.23);transform:translateY(-2px)}
+.steps>div:nth-child(2):hover::before{box-shadow:0 10px 24px rgba(128,86,217,.23);transform:translateY(-2px)}
+.steps>div:nth-child(3):hover::before{box-shadow:0 10px 24px rgba(21,154,171,.23);transform:translateY(-2px)}
+.steps>div::before{transition:transform .25s ease,box-shadow .25s ease}
+
+
+/* Three-step audit process: colorful line icons matching the site's premium icon system */
+.steps>div::before{display:none}
+.step-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;margin-bottom:18px;border:1px solid transparent;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.step-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps>div:nth-child(1) .step-icon{color:#4169E1;background:linear-gradient(145deg,#F0F4FF,#E2EAFF);border-color:rgba(65,105,225,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 7px 18px rgba(65,105,225,.13)}
+.steps>div:nth-child(2) .step-icon{color:#8056D9;background:linear-gradient(145deg,#F6F1FF,#EDE4FF);border-color:rgba(128,86,217,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 7px 18px rgba(128,86,217,.13)}
+.steps>div:nth-child(3) .step-icon{color:#159AAB;background:linear-gradient(145deg,#EAFBFC,#D9F3F5);border-color:rgba(21,154,171,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 7px 18px rgba(21,154,171,.13)}
+.steps>div:nth-child(1):hover .step-icon{transform:translateY(-3px);box-shadow:0 11px 24px rgba(65,105,225,.2)}
+.steps>div:nth-child(2):hover .step-icon{transform:translateY(-3px);box-shadow:0 11px 24px rgba(128,86,217,.2)}
+.steps>div:nth-child(3):hover .step-icon{transform:translateY(-3px);box-shadow:0 11px 24px rgba(21,154,171,.2)}
+@media(prefers-reduced-motion:reduce){.step-icon{transition:none}}
 
 </style>
 
@@ -170,7 +222,7 @@ footer{padding-top:42px;padding-bottom:56px;font-size:.84rem}
 <header><div class="wrap nav">
 <a class="logo" href="#top">Maimunur</a>
 <nav><a href="#services">Services</a><a href="#results">Results</a><a href="#about">About</a><a href="#framework">Approach</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-<div class="nr"><button id="th" aria-label="Switch light or dark theme">◐</button><a class="btn p sm" href="#contact">Free audit</a></div>
+<div class="nr"><button id="th" aria-label="Switch light or dark theme">◐</button><a class="btn p sm" href="https://forms.gle/SNVNpzvjeGgvcVZp8" target="_blank" rel="noopener noreferrer">Free audit</a></div>
 </div></header>
 
 <main class="wrap">
@@ -203,10 +255,10 @@ footer{padding-top:42px;padding-bottom:56px;font-size:.84rem}
 </section>
 
 <section class="trust-strip" aria-label="Working principles">
-  <div><strong>Research-led</strong><span>Decisions grounded in search intent</span></div>
-  <div><strong>Evidence-based</strong><span>Real analytics, clear context</span></div>
-  <div><strong>Audience-first</strong><span>Relevant viewers over vanity metrics</span></div>
-  <div><strong>Transparent</strong><span>No ranking or view guarantees</span></div>
+  <div><span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2M8 10.8h5.6M10.8 8v5.6"/></svg></span><span class="principle-copy"><strong>Research-led</strong><span>Decisions grounded in search intent</span></span></div>
+  <div><span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6"/><path d="M15.5 7H19v3.5"/></svg></span><span class="principle-copy"><strong>Evidence-based</strong><span>Real analytics, clear context</span></span></div>
+  <div><span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3.1 2.3-4.7 5.5-4.7s5 1.6 5.5 4.7M16 5.5a3 3 0 0 1 0 5.8M17 14.5c2.2.5 3.4 2 3.7 4.5"/></svg></span><span class="principle-copy"><strong>Audience-first</strong><span>Relevant viewers over vanity metrics</span></span></div>
+  <div><span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5.2c0 4.5-2.8 7.8-7 9.8-4.2-2-7-5.3-7-9.8V6l7-3Z"/><path d="m8.8 12 2.1 2.1 4.4-4.5"/></svg></span><span class="principle-copy"><strong>Transparent</strong><span>No ranking or view guarantees</span></span></div>
 </section>
 
 <section class="sec" id="services">
@@ -235,11 +287,11 @@ footer{padding-top:42px;padding-bottom:56px;font-size:.84rem}
   <h2>A clear process. Every optimization has a purpose.</h2>
   <p class="sub">YouTube SEO is not a shortcut or a single metadata change. It is a sequence of informed decisions, measured against the channel’s goals and available data.</p>
   <div class="framework-grid">
-    <article><span>01</span><h3>Research</h3><p>Understand the channel, audience, niche and competitive landscape.</p></article>
-    <article><span>02</span><h3>Find opportunities</h3><p>Explore relevant keywords, search intent and topics that fit the audience.</p></article>
-    <article><span>03</span><h3>Optimize</h3><p>Improve titles, descriptions, relevant metadata and channel structure.</p></article>
-    <article><span>04</span><h3>Measure</h3><p>Review available analytics to understand what changed and what did not.</p></article>
-    <article><span>05</span><h3>Refine</h3><p>Prioritize the next improvements based on evidence, not assumptions.</p></article>
+    <article><div class="framework-top"><span>01</span><i class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2M8 10.8h5.6M10.8 8v5.6"/></svg></i></div><h3>Research</h3><p>Understand the channel, audience, niche and competitive landscape.</p></article>
+    <article><div class="framework-top"><span>02</span><i class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="m17.8 6.2 2.7-2.7"/></svg></i></div><h3>Find opportunities</h3><p>Explore relevant keywords, search intent and topics that fit the audience.</p></article>
+    <article><div class="framework-top"><span>03</span><i class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg></i></div><h3>Optimize</h3><p>Improve titles, descriptions, relevant metadata and channel structure.</p></article>
+    <article><div class="framework-top"><span>04</span><i class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6"/><path d="M15.5 7H19v3.5"/></svg></i></div><h3>Measure</h3><p>Review available analytics to understand what changed and what did not.</p></article>
+    <article><div class="framework-top"><span>05</span><i class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16.5 9 11l3.5 3.5L20 6.8"/><path d="M14.8 6.8H20v5.2"/><path d="M4 20h16"/></svg></i></div><h3>Refine</h3><p>Prioritize the next improvements based on evidence, not assumptions.</p></article>
   </div>
 </section>
 
@@ -248,9 +300,9 @@ footer{padding-top:42px;padding-bottom:56px;font-size:.84rem}
 <section class="sec" id="process">
 <p class="eyebrow">WORKING PROCESS</p><h2>A straightforward way to work together.</h2>
 <div class="steps">
-<div><h3>Audit</h3><p>I review your channel, available analytics and relevant competitors, then organize the key opportunities into a clear action plan.</p></div>
-<div><h3>Plan</h3><p>We prioritize relevant keywords and videos based on your goals, audience and realistic opportunities.</p></div>
-<div><h3>Optimize and track</h3><p>I apply the agreed optimizations, review performance and identify sensible next steps. Outcomes depend on the channel, topic and competition.</p></div>
+<div><div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4.5h8a2 2 0 0 1 2 2v13H6v-13a2 2 0 0 1 2-2Z"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h3"/><path d="m14.5 16 1.5 1.5 3-3"/></svg></div><h3>Audit</h3><p>I review your channel, available analytics and relevant competitors, then organize the key opportunities into a clear action plan.</p></div>
+<div><div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="m15.5 8.5 5-5M17 3.5h3.5V7"/></svg></div><h3>Plan</h3><p>We prioritize relevant keywords and videos based on your goals, audience and realistic opportunities.</p></div>
+<div><div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5h16M6.5 16V11M12 16V7M17.5 16V4.5"/><path d="m5.5 8 5-3 4 1 5-3"/><path d="M16.5 3H20v3.5"/></svg></div><h3>Optimize and track</h3><p>I apply the agreed optimizations, review performance and identify sensible next steps. Outcomes depend on the channel, topic and competition.</p></div>
 </div></section>
 
 <section class="sec" id="faq">
