@@ -194,7 +194,12 @@
     .contact-detail:first-child{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:10px 20px;border-radius:9px;border:1px solid rgba(210,225,255,.2);background:rgba(255,255,255,.025);box-shadow:none;transition:border-color .25s,background .25s,box-shadow .25s}
     .contact-detail:first-child:hover{border-color:var(--accent);background:rgba(255,255,255,.04);box-shadow:0 8px 30px rgba(200,241,105,.08)}
     .contact-details{margin-top:27px}
+
     .inquiry-submit{justify-self:start;min-width:174px;padding-inline:24px;letter-spacing:.01em}
+    .inquiry-submit:disabled{opacity:.72;cursor:wait;transform:none;box-shadow:none}
+    .form-status{margin:0;padding:11px 13px;border-radius:9px;border:1px solid rgba(210,225,255,.16);background:rgba(4,10,19,.3);color:#dbe4f0;font-size:.78rem;line-height:1.6}
+    .form-status.success{border-color:rgba(200,241,105,.38);color:#d8f69a;background:rgba(200,241,105,.06)}
+    .form-status.error{border-color:rgba(255,130,130,.35);color:#ffb8b8;background:rgba(255,100,100,.06)}
     @media(max-width:1050px){.contact-intro h2{font-size:clamp(1.75rem,3.1vw,2.3rem)}.contact-intro p{font-size:.83rem}.contact-details{margin-top:27px}}
     @media(max-width:900px){.contact-intro h2,.contact-intro p{white-space:normal;text-wrap:balance}.contact-intro{margin-bottom:38px}.contact-details{margin-top:27px}}
     @media(max-width:760px){.contact-intro h2{font-size:clamp(1.8rem,6vw,2.35rem)}.contact-intro p{font-size:.9rem;max-width:620px}.contact-eyebrow{gap:12px}.contact-eyebrow::before,.contact-eyebrow::after{width:48px;flex-basis:48px}.contact-details{margin-top:0}.contact-grid{gap:28px}}
@@ -394,7 +399,20 @@
         <div class="contact-main">
           <div class="contact-actions"><a class="btn btn-primary" href="mailto:maimunur@gmail.com?subject=YouTube%20SEO%20Inquiry">Contact me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="btn btn-secondary" href="https://forms.gle/SNVNpzvjeGgvcVZp8" target="_blank" rel="noopener noreferrer">Free SEO Audit <span aria-hidden="true">↗</span></a></div>
           <p class="contact-hint">Prefer email? <a href="mailto:maimunur@gmail.com">maimunur@gmail.com</a></p>
-          <form class="inquiry-form" id="inquiryForm"><div class="form-row"><label>Your name<input name="name" type="text" placeholder="Your name" autocomplete="name" required></label><label>Your email<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label></div><label>YouTube channel or video URL<input name="channel" type="url" placeholder="https://www.youtube.com/@yourchannel"></label><label>What would you like help with?<textarea name="message" placeholder="Tell me briefly about your channel and goals..."></textarea></label><button class="btn btn-primary inquiry-submit" type="submit">Send inquiry</button><p class="form-note">Submitting opens your email app with the inquiry details ready to send.</p></form>
+          <form class="inquiry-form" id="inquiryForm" action="https://formsubmit.co/maimunur@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New YouTube SEO Project Inquiry">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <div class="form-row">
+              <label>Your name<input name="name" type="text" placeholder="Your name" autocomplete="name" required></label>
+              <label>Your email<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+            </div>
+            <label>YouTube channel or video URL<input name="channel" type="url" placeholder="https://www.youtube.com/@yourchannel" required></label>
+            <label>What would you like help with?<textarea name="message" placeholder="Tell me briefly about your channel and goals..." required></textarea></label>
+            <button class="btn btn-primary inquiry-submit" type="submit">Send inquiry</button>
+            <p class="form-note">Your details will be sent securely through our email form service. Please complete all four fields.</p>
+            <p class="form-status" id="inquiryStatus" role="status" aria-live="polite" hidden></p>
+          </form>
         </div>
         <aside class="contact-details" aria-label="Contact details">
           <div class="contact-detail"><small>Email</small><strong><a href="mailto:maimunur@gmail.com">maimunur@gmail.com</a></strong></div>
@@ -472,17 +490,48 @@
         sections.forEach(section => sectionObserver.observe(section));
       }
 
-      document.getElementById('inquiryForm').addEventListener('submit', function(event) {
+      const inquiryForm = document.getElementById('inquiryForm');
+      const inquiryStatus = document.getElementById('inquiryStatus');
+      const inquiryButton = inquiryForm.querySelector('button[type="submit"]');
+
+      inquiryForm.addEventListener('submit', async function(event) {
         event.preventDefault();
-        const fields = new FormData(this);
-        const subject = encodeURIComponent('YouTube SEO Project Inquiry');
-        const body = encodeURIComponent(
-          'Name: ' + fields.get('name') + '\n' +
-          'Email: ' + fields.get('email') + '\n' +
-          'Channel / Video: ' + (fields.get('channel') || 'Not provided') + '\n\n' +
-          'Project details: ' + (fields.get('message') || 'Not provided')
-        );
-        window.location.href = 'mailto:maimunur@gmail.com?subject=' + subject + '&body=' + body;
+        if (!this.reportValidity()) return;
+
+        const originalButtonText = inquiryButton.textContent;
+        const payload = Object.fromEntries(new FormData(this).entries());
+        inquiryButton.disabled = true;
+        inquiryButton.textContent = 'Sending...';
+        inquiryStatus.hidden = false;
+        inquiryStatus.className = 'form-status';
+        inquiryStatus.textContent = 'Sending your inquiry...';
+
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/maimunur@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          let result = {};
+          try { result = await response.json(); } catch (_) { /* handled below */ }
+          if (!response.ok || result.success === false || result.success === 'false') {
+            throw new Error(result.message || 'The form service could not accept the inquiry.');
+          }
+
+          this.reset();
+          inquiryStatus.classList.add('success');
+          inquiryStatus.textContent = 'Your inquiry has been submitted. First-time setup: check maimunur@gmail.com for the FormSubmit activation email and confirm it. After activation, new inquiries will be delivered to your inbox.';
+        } catch (error) {
+          inquiryStatus.classList.add('error');
+          inquiryStatus.textContent = 'Your inquiry could not be submitted just now. Please try again, or email maimunur@gmail.com directly.';
+        } finally {
+          inquiryButton.disabled = false;
+          inquiryButton.textContent = originalButtonText;
+        }
       });
     })();
   </script>
