@@ -5,34 +5,98 @@
  const nav=$('.nav'), menu=$('.menu-toggle');
  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
  $$('.nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
- $('.theme-toggle').addEventListener('click',()=>{document.body.classList.toggle('light');$('.theme-toggle').textContent=document.body.classList.contains('light')?'☾':'☼'});
+ // Seven-color theme picker with saved preference and accessible popup behavior.
+ const themeToggle=$('#themeToggle'),themeMenu=$('#themeMenu'),themeOptions=$$('.theme-option');
+ const validThemes=['ink-gold','ocean-cyan','editorial-paper','forest-pro','slate-corporate','midnight-crimson','vibrant-violet'];
+ const applyTheme=(name,save=true)=>{
+   const theme=validThemes.includes(name)?name:'ink-gold';
+   document.body.classList.remove('light');
+   document.body.dataset.theme=theme;
+   themeOptions.forEach(option=>option.setAttribute('aria-pressed',String(option.dataset.themeChoice===theme)));
+   const metaTheme=$('meta[name="theme-color"]');if(metaTheme){const colors={'ink-gold':'#080b0d','ocean-cyan':'#061d27','editorial-paper':'#f2eee5','forest-pro':'#0b211b','slate-corporate':'#111b2b','midnight-crimson':'#1b0d17','vibrant-violet':'#17112a'};metaTheme.setAttribute('content',colors[theme]);}
+   if(save){try{localStorage.setItem('maimunur-color-theme',theme)}catch(e){}}
+ };
+ let savedTheme='ink-gold';try{savedTheme=localStorage.getItem('maimunur-color-theme')||'ink-gold'}catch(e){}
+ applyTheme(savedTheme,false);
+ const setThemeMenu=(open)=>{themeMenu.hidden=!open;themeToggle.setAttribute('aria-expanded',String(open));};
+ themeToggle.addEventListener('click',e=>{e.stopPropagation();setThemeMenu(themeMenu.hidden)});
+ themeOptions.forEach(option=>option.addEventListener('click',()=>{applyTheme(option.dataset.themeChoice);setThemeMenu(false)}));
+ document.addEventListener('click',e=>{if(!e.target.closest('.theme-picker'))setThemeMenu(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!themeMenu.hidden){setThemeMenu(false);themeToggle.focus()}});
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(el=>observer.observe(el));
  $$('.filter').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');$$('.project-card').forEach(card=>{card.hidden=btn.dataset.filter!=='all'&&card.dataset.category!==btn.dataset.filter})}));
  const projects=[
   {title:'One title. Real impact.',before:'59',after:'2,702',period:'June 2 – July 27, 2026',desc:'A title-focused optimization case study. The supplied YouTube Studio screenshots compare June 2–29 with June 30–July 27, 2026, showing views increasing from 59 to 2,702. The visible evidence also records watch time rising to 92.3 hours and 29 subscribers in the after period.',image:'assets/case-study-01-title-optimization.webp'},
   {title:'One video. Better signals.',before:'504',after:'15,345',period:'April 7 – June 1, 2026',desc:'A video SEO optimization case study. The supplied YouTube Studio screenshots compare April 7–May 4 with May 5–June 1, 2026, showing views increasing from 504 to 15,345. The graphic states that the work focused on SEO optimization, with no new content and no paid ads.',image:'assets/case-study-02-video-seo.webp'},
   {title:'From 986 to 11,081.',before:'986',after:'11,081',period:'April 26 – June 21, 2026',desc:'A metadata optimization case study. The supplied screenshots compare April 26–May 23 with May 25–June 21, 2026. The stated scope is title, tags and description optimization. Views increased from 986 to 11,081, while the after screenshot records 452.9 watch hours and 66 subscribers.',image:'assets/case-study-03-metadata-optimization.webp'},
-  {title:'28 days. Better visibility.',before:'104',after:'4,712',period:'August 7 – October 2, 2026',desc:'A video SEO optimization case study. The supplied screenshots compare August 7–September 3 with September 5–October 2, 2026, showing views increasing from 104 to 4,712. The after screenshot also records 39.6 watch hours and 48 subscribers.',image:'assets/case-study-04-video-seo.webp'}
+  {title:'28 days. Better visibility.',before:'104',after:'4,712',period:'August 7 – October 2, 2026',desc:'A video SEO optimization case study. The supplied screenshots compare August 7–September 3 with September 5–October 2, 2026, showing views increasing from 104 to 4,712. The after screenshot also records 39.6 watch hours and 48 subscribers.',image:'assets/case-study-04-video-seo.webp'},
+  {title:'From 1,124 to 13,215 views.',before:'1,124',after:'13,215',period:'October 11 – December 5, 2026',desc:'A video metadata optimization case study. The supplied YouTube Studio screenshots compare October 11–November 7 with November 8–December 5, 2026. Views increased from 1,124 to 13,215. The after-period screenshot also records 538.4 watch hours and 72 subscribers. The stated optimization scope is title, tags and description; this comparison documents the change across the displayed periods and does not by itself establish that metadata changes were the only contributing factor.',image:'assets/case-study-05-video-seo.webp'},
+  {title:'From 298 to 7,962 views.',before:'298',after:'7,962',period:'September 2 – October 27, 2026',desc:'A video metadata optimization case study. The supplied YouTube Studio screenshots compare September 2–29 with September 30–October 27, 2026. Views increased from 298 to 7,962. The after-period screenshot also records 312.5 watch hours and 57 subscribers. The stated optimization scope is title, tags and description; this comparison documents the change across the displayed periods and does not by itself establish that metadata changes were the only contributing factor.',image:'assets/case-study-06-video-seo.webp'}
  ];;
  const modal=$('#projectModal');
- $$('.project-card').forEach(card=>card.addEventListener('click',()=>{const p=projects[Number(card.dataset.project)];$('#modalKicker').textContent='CASE STUDY 0'+(Number(card.dataset.project)+1);$('#modalTitle').textContent=p.title;$('#modalNumbers').innerHTML=`<div><span>BEFORE</span><br><strong>${p.before}</strong></div><b style="color:var(--teal)">→</b><div><span>AFTER</span><br><strong>${p.after}</strong></div>`;$('#modalDescription').textContent=p.desc;const oldImg=$('#modalEvidence');if(oldImg)oldImg.remove();const evidence=document.createElement('img');evidence.id='modalEvidence';evidence.src=p.image;evidence.alt='Supporting YouTube Studio analytics screenshot for '+p.title;evidence.style='width:100%;height:auto;max-height:300px;object-fit:contain;background:#fff;margin:8px 0 18px';$('#modalDescription').after(evidence);modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}));
+ let activeProjectIndex=0;
+ const openProject=(index)=>{activeProjectIndex=(index+projects.length)%projects.length;const p=projects[activeProjectIndex];$('#modalKicker').textContent='CASE STUDY 0'+(activeProjectIndex+1);$('#modalTitle').textContent=p.title;$('#modalNumbers').innerHTML=`<div><span>BEFORE</span><br><strong>${p.before}</strong></div><b style="color:var(--teal)">→</b><div><span>AFTER</span><br><strong>${p.after}</strong></div>`;$('#modalDescription').textContent=p.desc;const oldImg=$('#modalEvidence');if(oldImg)oldImg.remove();const evidence=document.createElement('img');evidence.id='modalEvidence';evidence.src=p.image;evidence.alt='Supporting YouTube Studio analytics screenshot for '+p.title;evidence.style='width:100%;height:auto;max-height:300px;object-fit:contain;background:#fff;margin:8px 0 18px';$('#modalDescription').after(evidence);const nextIndex=(activeProjectIndex+1)%projects.length;$('#modalNext').textContent='Next: Case Study 0'+(nextIndex+1)+' →';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
+ $$('.project-card').forEach(card=>card.addEventListener('click',()=>openProject(Number(card.dataset.project))));
+ $('#modalNext')?.addEventListener('click',()=>openProject(activeProjectIndex+1));
  const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''};$$('[data-close]').forEach(el=>el.addEventListener('click',closeModal));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closePackage();closeService();closeProcess()}});$('#modalCta').addEventListener('click',closeModal);
 
-  // Service detail modals — each card opens a focused scope, process and relevant proof.
+ // Service detail modals — each card opens a focused scope, process and relevant proof.
  const serviceDetails=[
-  {title:'Search Intent & Keyword Research',banner:'assets/service-01-keyword-research.png',intro:'Build a research-led keyword direction around what your target viewers are actively searching for. The goal is relevance and discoverability—not keyword volume in isolation.',included:['Niche and audience search-intent research','Primary, secondary and long-tail keyword discovery','Keyword relevance and competition review','Topic clustering and video-to-keyword mapping','Search opportunity prioritization','Actionable keyword recommendations'],best:'Creators and brands planning new videos, entering a competitive niche, or trying to attract a more relevant audience through YouTube Search.',process:'I clarify the channel and audience, research real search behaviour, assess competing results, then deliver a prioritized keyword and topic map.',proof:3},
-  {title:'Video Metadata Optimization',banner:'assets/service-02-metadata-optimization.png',intro:'Give each video a clearer search position with metadata that connects the topic, viewer intent and content promise.',included:['Search-focused title refinement','Description structure and keyword placement','Relevant tags and supporting metadata','Primary and secondary keyword alignment','Hashtag and chapter recommendations where relevant','Final metadata quality check'],best:'Creators with published videos that need stronger search targeting, clearer positioning and more consistent metadata.',process:'I review the video and target audience, validate the keyword direction, optimize the metadata, and check that the title and description accurately reflect the content.',proof:0},
-  {title:'Channel SEO & Content Positioning',banner:'assets/service-03-channel-seo.png',intro:'Create a more coherent channel-wide topic signal so viewers can understand the channel and its content themes more easily.',included:['Channel niche and positioning review','Channel description and keyword alignment','Playlist and topic organization recommendations','Existing video topic consistency review','Content gap and discovery opportunity review','Channel-level SEO action plan'],best:'Creators and growing brands with multiple videos who want a more consistent channel identity and a structured organic discovery approach.',process:'I assess the channel as a whole, identify positioning and organization gaps, then prioritize improvements across channel elements and video topics.',proof:1},
-  {title:'YouTube Channel Audit',banner:'assets/service-04-channel-audit.png',intro:'Understand what is helping—or limiting—your channel’s organic discoverability, then get a practical plan for what to improve first.',included:['Channel and video SEO health review','Metadata and keyword targeting assessment','Competitor and content-gap review','Search visibility and traffic-source observations','Prioritized issue list','Actionable audit recommendations'],best:'Channel owners who want an independent review before investing in ongoing optimization or publishing more content.',process:'I review the channel and available analytics, document the main opportunities, then present recommendations in priority order.',proof:2},
-  {title:'YouTube Channel Setup',banner:'assets/service-05-channel-setup.png',intro:'Establish a clear, search-aware foundation for a new or repositioned YouTube channel.',included:['Channel name and positioning guidance','About section and channel description optimization','Channel keyword recommendations','Playlist and section structure','Visual and content organization recommendations','Launch-ready SEO checklist'],best:'New creators, businesses launching a YouTube presence, or existing channels preparing for a focused repositioning.',process:'I learn the channel goals and audience, define the positioning, then organize the core channel elements into a clear setup plan.',proof:null},
-  {title:'SEO & Content Marketing',banner:'assets/service-06-seo-content-marketing.png',intro:'Connect keyword research with a practical content plan that supports consistent organic discovery over time.',included:['Audience and topic opportunity research','Content gap identification','Search-led video topic planning','Keyword-to-content mapping','Publishing priority recommendations','Performance review and next-step insights'],best:'Creators and brands looking for a repeatable content direction rather than isolated video-by-video optimization.',process:'I combine audience intent, competitor research and channel priorities to shape a content roadmap, then use available performance data to refine it.',proof:null}
+  {title:'Search Intent & Keyword Research',intro:'Build a research-led keyword direction around what your target viewers are actively searching for. The goal is relevance and discoverability—not keyword volume in isolation.',included:['Niche and audience search-intent research','Primary, secondary and long-tail keyword discovery','Keyword relevance and competition review','Topic clustering and video-to-keyword mapping','Search opportunity prioritization','Actionable keyword recommendations'],best:'Creators and brands planning new videos, entering a competitive niche, or trying to attract a more relevant audience through YouTube Search.',process:'I clarify the channel and audience, research real search behaviour, assess competing results, then deliver a prioritized keyword and topic map.',proof:3},
+  {title:'Video Metadata Optimization',intro:'Give each video a clearer search position with metadata that connects the topic, viewer intent and content promise.',included:['Search-focused title refinement','Description structure and keyword placement','Relevant tags and supporting metadata','Primary and secondary keyword alignment','Hashtag and chapter recommendations where relevant','Final metadata quality check'],best:'Creators with published videos that need stronger search targeting, clearer positioning and more consistent metadata.',process:'I review the video and target audience, validate the keyword direction, optimize the metadata, and check that the title and description accurately reflect the content.',proof:0},
+  {title:'Channel SEO & Content Positioning',intro:'Create a more coherent channel-wide topic signal so viewers can understand the channel and its content themes more easily.',included:['Channel niche and positioning review','Channel description and keyword alignment','Playlist and topic organization recommendations','Existing video topic consistency review','Content gap and discovery opportunity review','Channel-level SEO action plan'],best:'Creators and growing brands with multiple videos who want a more consistent channel identity and a structured organic discovery approach.',process:'I assess the channel as a whole, identify positioning and organization gaps, then prioritize improvements across channel elements and video topics.',proof:1},
+  {title:'YouTube Channel Audit',intro:'Understand what is helping—or limiting—your channel’s organic discoverability, then get a practical plan for what to improve first.',included:['Channel and video SEO health review','Metadata and keyword targeting assessment','Competitor and content-gap review','Search visibility and traffic-source observations','Prioritized issue list','Actionable audit recommendations'],best:'Channel owners who want an independent review before investing in ongoing optimization or publishing more content.',process:'I review the channel and available analytics, document the main opportunities, then present recommendations in priority order.',proof:2},
+  {title:'YouTube Channel Setup',intro:'Establish a clear, search-aware foundation for a new or repositioned YouTube channel.',included:['Channel name and positioning guidance','About section and channel description optimization','Channel keyword recommendations','Playlist and section structure','Visual and content organization recommendations','Launch-ready SEO checklist'],best:'New creators, businesses launching a YouTube presence, or existing channels preparing for a focused repositioning.',process:'I learn the channel goals and audience, define the positioning, then organize the core channel elements into a clear setup plan.',proof:4},
+  {title:'SEO & Content Marketing',intro:'Connect keyword research with a practical content plan that supports consistent organic discovery over time.',included:['Audience and topic opportunity research','Content gap identification','Search-led video topic planning','Keyword-to-content mapping','Publishing priority recommendations','Performance review and next-step insights'],best:'Creators and brands looking for a repeatable content direction rather than isolated video-by-video optimization.',process:'I combine audience intent, competitor research and channel priorities to shape a content roadmap, then use available performance data to refine it.',proof:5}
  ];
+
+ // Core Expertise: nine focused service details with an in-place Next flow.
+ const coreExpertiseDetails=[
+  {title:'Video SEO',intro:'Improve how each video is positioned for relevant discovery by aligning its topic, metadata and presentation with the audience it is meant to reach.',included:['Video topic and audience review','Search-focused title recommendations','Description and metadata optimization','Relevant keyword alignment','Competitor positioning review','Actionable video-level SEO recommendations'],best:'Creators and businesses who want existing or upcoming videos to reach a more relevant audience through YouTube Search.'},
+  {title:'Keyword Research',intro:'Find search terms and topic opportunities based on real audience intent, relevance and the competitive landscape—not search volume alone.',included:['Primary and secondary keyword discovery','Long-tail search phrase research','Search-intent analysis','Keyword difficulty and relevance review','Competitor keyword and topic research','Prioritized keyword map'],best:'Channels planning new videos, targeting a niche or improving the relevance of their existing content.'},
+  {title:'Metadata Strategy',intro:'Build clear, consistent metadata that communicates each video’s subject accurately and supports stronger search relevance.',included:['SEO title writing and refinement','Description structure and keyword placement','Relevant tags and supporting metadata','Hashtag and chapter suggestions where suitable','Title-description-content consistency check','Metadata optimization recommendations'],best:'Creators with published videos that need clearer packaging and more intentional metadata.'},
+  {title:'Search Intent',intro:'Understand what viewers actually want when they search, then match video topics and messaging to that intent.',included:['Audience query analysis','Informational, comparison and action intent mapping','Search-result review','Topic-to-intent matching','Content gap identification','Intent-led content recommendations'],best:'Creators and brands who attract the wrong viewers or struggle to choose topics that match audience needs.'},
+  {title:'Channel Positioning',intro:'Clarify what a channel is about, who it serves and why its content matters, creating a more coherent channel-wide identity.',included:['Niche and audience positioning review','Channel description and keyword alignment','Content theme assessment','Playlist and topic structure recommendations','Competitor positioning review','Channel SEO action plan'],best:'New or growing channels and established creators preparing to sharpen their niche or brand direction.'},
+  {title:'Performance Analysis',intro:'Use available YouTube analytics to understand what is working, where discovery is coming from and which improvements deserve priority.',included:['YouTube Studio performance review','Views and traffic-source analysis','Search-term and audience observations','Video-level performance comparison','Optimization opportunity identification','Practical next-step recommendations'],best:'Creators who want to make informed decisions from channel data instead of relying on guesswork.'},
+  {title:'Digital Marketing',intro:'Connect channel visibility with broader digital marketing goals through a focused, audience-aware strategy.',included:['Digital presence and goal review','Audience and competitor research','Channel and content opportunity mapping','Platform and campaign direction','Priority recommendations','Practical action roadmap'],best:'Businesses and creators looking to connect content visibility with wider brand and growth objectives.'},
+  {title:'Social Media Strategy',intro:'Create a coordinated social media direction that supports brand consistency, useful content and meaningful audience engagement.',included:['Platform and audience review','Content pillar recommendations','Content calendar direction','Platform-specific messaging guidance','Engagement and distribution ideas','Performance review recommendations'],best:'Creators and businesses who want a more consistent and purposeful social media presence.'},
+  {title:'Content Marketing',intro:'Plan useful, audience-led content around relevant topics and search demand to build long-term discoverability and trust.',included:['Audience and topic research','Content gap analysis','Search-led content ideas','Keyword-to-content mapping','Content calendar priorities','Performance-informed refinement'],best:'Brands and creators who want a repeatable content plan instead of publishing without a clear direction.'}
+ ];
+ const coreModal=$('#coreExpertiseModal'); let activeCoreExpertiseIndex=0;
+ const openCoreExpertise=(index)=>{
+  if(!coreModal)return;
+  activeCoreExpertiseIndex=(index+coreExpertiseDetails.length)%coreExpertiseDetails.length;
+  const d=coreExpertiseDetails[activeCoreExpertiseIndex];
+  $('#coreExpertiseTitle').textContent=d.title; $('#coreExpertiseIntro').textContent=d.intro;
+  const list=$('#coreExpertiseIncluded'); list.replaceChildren(...d.included.map(item=>{const li=document.createElement('li');li.textContent=item;return li;}));
+  $('#coreExpertiseBestFor').textContent=d.best;
+  $('#coreExpertiseNext').textContent='Next: '+coreExpertiseDetails[(activeCoreExpertiseIndex+1)%coreExpertiseDetails.length].title+' →';
+  const quote=$('#coreExpertiseQuote'); quote.onclick=()=>{
+   const sel=$('#contactForm select[name=service]'); if(sel){const opt=[...sel.options].find(o=>o.text.toLowerCase().includes(d.title.toLowerCase())); if(opt)sel.value=opt.value;else sel.value='Other / not sure yet';}
+   const msg=$('#contactForm textarea[name=message]'); if(msg)msg.value='I am interested in: '+d.title+'. Please share the scope and a quote.';
+   closeCoreExpertise();
+  };
+  coreModal.querySelector('.service-modal-panel').scrollTop=0;
+  coreModal.classList.add('open');coreModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ };
+ const closeCoreExpertise=()=>{coreModal?.classList.remove('open');coreModal?.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+ $$('.core-skill-card[data-core-skill]').forEach(card=>{
+  const activate=()=>openCoreExpertise(Number(card.dataset.coreSkill));
+  card.addEventListener('click',activate);
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+ });
+ $('#coreExpertiseNext')?.addEventListener('click',()=>openCoreExpertise(activeCoreExpertiseIndex+1));
+ $$('[data-core-close]').forEach(el=>el.addEventListener('click',closeCoreExpertise));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCoreExpertise();});
+
  const serviceModal=$('#serviceModal');
  const serviceProofs=[
   {metric:'59 → 2,702 views',label:'Title optimization · Case Study 01',image:'assets/case-study-01-title-optimization.webp',project:0},
   {metric:'504 → 15,345 views',label:'SEO optimization · Case Study 02',image:'assets/case-study-02-video-seo.webp',project:1},
   {metric:'986 → 11,081 views',label:'Title, tags & description · Case Study 03',image:'assets/case-study-03-metadata-optimization.webp',project:2},
-  {metric:'104 → 4,712 views',label:'Video SEO optimization · Case Study 04',image:'assets/case-study-04-video-seo.webp',project:3}
+  {metric:'104 → 4,712 views',label:'Video SEO optimization · Case Study 04',image:'assets/case-study-04-video-seo.webp',project:3},
+  {metric:'1,124 → 13,215 views',label:'Title, tags & description optimization · Case Study 05',image:'assets/case-study-05-video-seo.webp',project:4},
+  {metric:'298 → 7,962 views',label:'Title, tags & description optimization · Case Study 06',image:'assets/case-study-06-video-seo.webp',project:5}
  ];
  const openService=(index)=>{
   const d=serviceDetails[index];
@@ -46,15 +110,13 @@
   proof.innerHTML='';
   if(d.proof!==null){
    const p=serviceProofs[d.proof];
-   proof.innerHTML='<strong>'+p.metric+'</strong><p>'+p.label+'</p><a href="#work" data-proof-project="'+p.project+'">VIEW CASE STUDY ↗</a><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px"><img src="'+d.banner+'" alt="'+d.title+'" loading="lazy" style="margin-top:0;width:100%;height:220px;object-fit:cover;background:#0a1931;border-radius:6px"><img src="'+p.image+'" alt="'+p.label+' analytics evidence" loading="lazy" style="margin-top:0;width:100%;height:220px;object-fit:contain;background:#fff;border-radius:6px"></div>';
+   proof.innerHTML='<strong>'+p.metric+'</strong><p>'+p.label+'</p><a href="#work" data-proof-project="'+p.project+'">VIEW CASE STUDY ↗</a><img src="'+p.image+'" alt="'+p.label+' analytics evidence" loading="lazy">';
    proof.querySelector('[data-proof-project]').addEventListener('click',()=>{
     closeService();
     const card=$('.project-card[data-project="'+p.project+'"]');
     card?.scrollIntoView({behavior:'smooth',block:'center'});
     setTimeout(()=>card?.click(),450);
    });
-  } else if(d.banner){
-   proof.innerHTML='<img src="'+d.banner+'" alt="'+d.title+'" loading="lazy" style="margin-top:0;width:100%;max-height:240px;object-fit:contain;background:#0a1931;border-radius:6px">';
   }
   const quote=$('#serviceModalQuote');
   quote.href='#contact';
@@ -129,9 +191,24 @@
   {title:'Monthly — $100',label:'THUMBNAIL DESIGN PACKAGE',desc:'The best-value monthly thumbnail design package for ongoing content publishing.',scope:'Package price: $100. Reference rate: $3.33 per thumbnail.'}
  ];
  const packageModal=$('#packageModal');
- $$('[data-package-card]').forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('a'))return;const i=Number(card.dataset.packageCard),d=packageInfo[i];if(!d||!packageModal)return;$('#packageModalKicker').textContent=d.label;$('#packageModalTitle').textContent=d.title;$('#packageModalDescription').textContent=d.desc;$('#packageModalScope').textContent=d.scope;const cta=$('#packageModalCta');cta.dataset.package=i<3?`YouTube SEO — ${d.title}`:`Thumbnail Design — ${d.title}`;packageModal.classList.add('open');packageModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}));
+ $$('[data-package-card]').forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('a'))return;const i=Number(card.dataset.packageCard),d=packageInfo[i];if(!d||!packageModal)return;$('#packageModalKicker').textContent=d.label;$('#packageModalTitle').textContent=d.title;$('#packageModalDescription').textContent=d.desc;$('#packageModalScope').textContent=d.scope;const cta=$('#packageModalCta');cta.textContent='Order Now ↗';cta.dataset.package=i<3?`YouTube SEO — ${d.title}`:`Thumbnail Design — ${d.title}`;packageModal.classList.add('open');packageModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}));
  const closePackage=()=>{packageModal?.classList.remove('open');packageModal?.setAttribute('aria-hidden','true');document.body.style.overflow=''};
  $$('[data-package-close]').forEach(el=>el.addEventListener('click',closePackage));
+ const customServiceDetails=[
+  {title:'Video Editing',desc:'Turn raw footage into clear, engaging videos with clean cuts, pacing, transitions, audio balancing and polished finishing—ready for your chosen platform.',scope:'Typical scope: footage review, editing, basic audio and colour correction, and export in the agreed format.'},
+  {title:'Facebook Ads',desc:'Plan and manage targeted Facebook campaigns to reach relevant audiences, test creative directions and generate leads, enquiries or sales.',scope:'Typical scope: campaign strategy, audience setup, ad configuration, monitoring and performance reporting. Ad spend is separate.'},
+  {title:'Google Ads',desc:'Reach people actively searching for your products or services through structured Google Search campaigns and focused keyword targeting.',scope:'Typical scope: keyword and intent research, campaign setup, ad copy, conversion tracking guidance and optimization. Ad spend is separate.'},
+  {title:'Instagram Promotion',desc:'Strengthen your Instagram visibility with a promotion plan built around your audience, content themes and campaign goals.',scope:'Typical scope: content and audience direction, campaign planning, promotion setup and performance review. Paid media budget is separate.'},
+  {title:'Product Promotion',desc:'Present your product to the right audience through a focused promotional strategy, clear messaging and coordinated digital content.',scope:'Typical scope: product positioning, audience research, promotional content direction, channel selection and campaign planning.'},
+  {title:'Channel Branding',desc:'Build a consistent, recognizable channel identity that communicates your niche and value clearly across your YouTube presence.',scope:'Typical scope: channel positioning, visual direction, banner and profile guidance, content presentation and brand consistency.'},
+  {title:'Business Growth',desc:'Identify practical digital growth opportunities and create an action plan connecting audience research, content, visibility and measurable business goals.',scope:'Typical scope: growth review, opportunity mapping, channel recommendations, priorities and an execution roadmap.'},
+  {title:'Social Media Marketing',desc:'Create a coordinated social media approach to improve brand presence, publish with purpose and build stronger audience relationships.',scope:'Typical scope: platform strategy, content planning, publishing direction, audience engagement guidance and reporting.'},
+  {title:'Email Marketing',desc:'Use relevant, well-structured email communication to nurture subscribers, share useful updates and support customer journeys.',scope:'Typical scope: campaign planning, audience segmentation guidance, email copy, sequence structure and performance review.'}
+ ];
+ let activeCustomServiceIndex=0;
+ const showCustomService=(index)=>{activeCustomServiceIndex=(index+customServiceDetails.length)%customServiceDetails.length;const d=customServiceDetails[activeCustomServiceIndex];$('#packageModalKicker').textContent='OTHER SERVICES · CUSTOM QUOTE';$('#packageModalTitle').textContent=d.title;$('#packageModalDescription').textContent=d.desc;$('#packageModalScope').textContent=d.scope;const cta=$('#packageModalCta');cta.dataset.package=d.title+' — Custom Quote';cta.textContent='Get a Quote ↗';const next=$('#packageModalBudgetCta');next.textContent=`Next: ${customServiceDetails[(activeCustomServiceIndex+1)%customServiceDetails.length].title} →`;next.dataset.action='next-custom-service';};
+ $$('.custom-service-card').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();const index=Number(card.dataset.customService);if(!customServiceDetails[index]||!packageModal)return;showCustomService(index);packageModal.classList.add('open');packageModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}));
+ $('#packageModalBudgetCta')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showCustomService(activeCustomServiceIndex+1);});
  $('#packageModalCta')?.addEventListener('click',()=>{const requested=$('#packageModalCta').dataset.package;const service=$('#contactForm select[name=service]');const message=$('#contactForm textarea[name=message]');if(service){const lead=requested.split('—')[0].trim().toLowerCase();const option=[...service.options].find(o=>o.text.toLowerCase().includes(lead));service.value=option?option.value:'Other / not sure yet';}if(message)message.value=`I'm interested in: ${requested}. Please share the scope and a custom quote.`;closePackage();});
 
  // Pricing cards preselect the requested service in the contact form.
@@ -142,11 +219,42 @@
    if(service){const option=[...service.options].find(o=>o.text.toLowerCase().includes(requested.split('—')[0].trim().toLowerCase()));if(option)service.value=option.value;else service.value='Other / not sure yet';}
    if(message && requested && !message.value)message.value=`I'm interested in: ${requested}. Please share the scope and a custom quote.`;
  }));
+ // Contact details are managed centrally in config.js.
+ const email=(config.email||'').trim();
+ const whatsapp=(config.whatsapp||'').replace(/\D/g,'');
  const form=$('#contactForm');
- form.addEventListener('submit',e=>{
-   if(!location.hostname.endsWith('github.io') && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-   if(config.email){e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent('YouTube SEO project inquiry — '+d.get('name'));const body=encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nService: ${d.get('service')}\n\n${d.get('message')}`);location.href=`mailto:${config.email}?subject=${subject}&body=${body}`;$('#formStatus').textContent='Your email app should open with the project inquiry. Please send the email to complete your message.';}
-   else {e.preventDefault();$('#formStatus').textContent='To receive enquiries on GitHub Pages, add your email address to config.js. On Netlify, the form is handled by Netlify Forms after deployment.';}
+ if(email){
+   form.action=`https://formsubmit.co/${encodeURIComponent(email)}`;
+   form.method='POST';
+   $$('[data-contact-email]').forEach(a=>{a.href=`mailto:${email}`;a.textContent=email;});
+ }
+ $$('[data-contact-whatsapp]').forEach(a=>{
+   if(whatsapp){a.href=`https://wa.me/${whatsapp}`;a.target='_blank';a.rel='noopener noreferrer';}
  });
- const wa=$('#whatsappLink');if(config.whatsapp){wa.href=`https://wa.me/${config.whatsapp}`;wa.target='_blank';wa.rel='noopener';wa.textContent='◉'}else{wa.href='#contact';wa.title='Add your WhatsApp number in config.js';}
+ $$('[data-social="linkedin"]').forEach(a=>{if(config.linkedin)a.href=config.linkedin;});
+ $$('[data-social="instagram"]').forEach(a=>{if(config.instagram)a.href=config.instagram;});
+ const wa=$('#whatsappLink');
+ if(wa){if(whatsapp){wa.href=`https://wa.me/${whatsapp}`;wa.target='_blank';wa.rel='noopener noreferrer';wa.textContent='◉';}else{wa.href='#contact';wa.title='Add your WhatsApp number in config.js';}}
+ // Use FormSubmit's AJAX endpoint on every static host; fall back to a prefilled email if unavailable.
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();
+   if(!email){$('#formStatus').textContent='Please add your email address to config.js before accepting enquiries.';return;}
+   const data=new FormData(form);
+   if(data.get('_honey'))return;
+   const button=form.querySelector('.submit-btn');
+   const original=button.innerHTML;
+   button.disabled=true;button.textContent='Sending…';
+   const status=$('#formStatus');status.textContent='';
+   try{
+     const response=await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(data.entries()))});
+     const result=await response.json();
+     if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Form submission failed');
+     form.reset();status.textContent='Thank you! Your message has been sent.';
+   }catch(error){
+     const subject=encodeURIComponent('YouTube SEO project inquiry — '+(data.get('name')||''));
+     const body=encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nService: ${data.get('service')}\n\n${data.get('message')}`);
+     status.textContent='Online submission was unavailable. Your email app will open with the inquiry; please send it to complete your message.';
+     window.location.href=`mailto:${email}?subject=${subject}&body=${body}`;
+   }finally{button.disabled=false;button.innerHTML=original;}
+ });
 })();
