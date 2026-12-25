@@ -1,0 +1,13 @@
+GITHUB PAGES UPLOAD
+
+1. Extract this ZIP on your computer.
+2. Open the extracted folder. index.html must be directly inside this folder.
+3. Upload ALL contents of this folder to the ROOT of your GitHub repository.
+   Keep assets/ as a folder beside index.html.
+4. Do not upload this ZIP as a ZIP file; GitHub does not extract ZIP archives automatically.
+5. In GitHub: Settings > Pages > Deploy from a branch > main > /(root) > Save.
+6. Wait for the Pages deployment to finish, then refresh the published site.
+
+Required root files: index.html, styles.css, script.js, config.js, assets/
+The header and footer logos both load from assets/maimunur-growth-logo.webp.
+The theme picker markup is in index.html, styles are in styles.css, and its behavior is in script.js.

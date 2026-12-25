@@ -231,10 +231,16 @@
  $$('[data-contact-whatsapp]').forEach(a=>{
    if(whatsapp){a.href=`https://wa.me/${whatsapp}`;a.target='_blank';a.rel='noopener noreferrer';}
  });
- $$('[data-social="linkedin"]').forEach(a=>{if(config.linkedin)a.href=config.linkedin;});
- $$('[data-social="instagram"]').forEach(a=>{if(config.instagram)a.href=config.instagram;});
+ const socialProfiles=['linkedin','instagram','facebook','upwork','fiverr'];
+ socialProfiles.forEach(platform=>{
+   const url=(config[platform]||'').trim();
+   $$(`[data-social="${platform}"]`).forEach(a=>{
+     if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}
+     else {a.removeAttribute('href');a.setAttribute('aria-disabled','true');}
+   });
+ });
  const wa=$('#whatsappLink');
- if(wa){if(whatsapp){wa.href=`https://wa.me/${whatsapp}`;wa.target='_blank';wa.rel='noopener noreferrer';wa.textContent='◉';}else{wa.href='#contact';wa.title='Add your WhatsApp number in config.js';}}
+ if(wa){if(whatsapp){wa.href=`https://wa.me/${whatsapp}`;wa.target='_blank';wa.rel='noopener noreferrer';wa.title='Chat on WhatsApp';}else{wa.href='#contact';wa.title='Add your WhatsApp number in config.js';}}
  // Use FormSubmit's AJAX endpoint on every static host; fall back to a prefilled email if unavailable.
  form.addEventListener('submit',async e=>{
    e.preventDefault();
