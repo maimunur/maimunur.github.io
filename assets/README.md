@@ -41,3 +41,8 @@ This is a static website and requires no build step.
 ## Profile photo
 Place your own portrait image at `assets/profile.jpg` (create the `assets` folder if it is not present).
 The Home and About sections both use this same image. If it is missing, the page displays the built-in `M.` fallback instead of leaving a broken image.
+
+
+
+## Footer social profiles
+The footer displays only five brand icons: LinkedIn, Instagram, Facebook, Upwork, and Fiverr. Their profile URLs are configured in `config.js`. Email remains in the contact section and WhatsApp remains available through the floating contact button.

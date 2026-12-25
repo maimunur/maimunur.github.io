@@ -1,7 +1,10 @@
-/* Update these details before publishing. Keep empty until you have confirmed contact details. */
+/* Portfolio contact and social profile links */
 window.PORTFOLIO_CONFIG = {
-  email: "",          // e.g. hello@yourdomain.com — used as a GitHub Pages mailto fallback
-  whatsapp: "",       // international digits only, e.g. 8801XXXXXXXXX
-  linkedin: "",       // full LinkedIn profile URL
-  instagram: ""       // optional full URL
+  email: "maimunur@gmail.com",
+  whatsapp: "8801710490217",
+  linkedin: "https://www.linkedin.com/in/maimunur/",
+  instagram: "https://www.instagram.com/bdmaimunur/",
+  facebook: "https://www.facebook.com/maimunurbd/",
+  upwork: "https://www.upwork.com/freelancers/maimunur",
+  fiverr: "https://www.fiverr.com/maimunur/"
 };
