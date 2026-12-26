@@ -160,7 +160,11 @@
   next.textContent='Next: '+serviceDetails[nextIndex].title+' →';
   next.onclick=()=>openService(nextIndex);
   serviceModal.querySelector('.service-modal-panel').scrollTop=0;
-  await Promise.all([serviceImageReady[index],serviceImageReady[index+6]]);
+  // Wait for the actual SERVICE OVERVIEW image in the popup to finish decoding,
+  // not only its separate preload copy, so it cannot appear as a white placeholder.
+  const overviewImage=proof.querySelector('.service-artwork-item img');
+  const overviewImageReady=overviewImage?overviewImage.decode().catch(()=>{}):Promise.resolve();
+  await Promise.all([serviceImageReady[index],serviceImageReady[index+6],overviewImageReady]);
   serviceModal.classList.add('open');
   serviceModal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
