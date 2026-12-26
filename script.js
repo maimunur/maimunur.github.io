@@ -107,7 +107,14 @@
   {metric:'1,124 → 13,215 views',label:'Title, tags & description optimization · Case Study 05',image:'assets/case-study-05-video-seo.webp',project:4},
   {metric:'298 → 7,962 views',label:'Title & keyword research optimization · Case Study 06',image:'assets/case-study-06-video-seo.webp',project:5}
  ];
- const openService=(index)=>{
+ // Preload and decode all service and case-study artwork before a service modal is shown.
+ const serviceImageReady=serviceArtwork.concat(serviceProofs).map(({image})=>{
+  const preload=new Image();
+  preload.decoding='async';
+  preload.src=image;
+  return preload.decode().catch(()=>{});
+ });
+ const openService=async(index)=>{
   const d=serviceDetails[index];
   if(!d||!serviceModal)return;
   $('#serviceModalKicker').textContent='YOUTUBE SEO SERVICE · 0'+(index+1);
@@ -120,7 +127,7 @@
   if(d.proof!==null){
    const p=serviceProofs[d.proof];
    const artwork=serviceArtwork[index];
-   proof.innerHTML='<strong>'+p.metric+'</strong><p>'+p.label+'</p><a href="#work" data-proof-project="'+p.project+'">VIEW CASE STUDY ↗</a><div class="service-proof-gallery"><figure class="service-proof-item service-artwork-item"><img src="'+artwork.image+'" alt="'+artwork.alt+'" loading="lazy"><figcaption>SERVICE OVERVIEW</figcaption></figure><figure class="service-proof-item service-evidence-item"><img src="'+p.image+'" alt="'+p.label+' analytics evidence" loading="lazy"><figcaption>CASE STUDY EVIDENCE</figcaption></figure></div>';
+   proof.innerHTML='<strong>'+p.metric+'</strong><p>'+p.label+'</p><a href="#work" data-proof-project="'+p.project+'">VIEW CASE STUDY ↗</a><div class="service-proof-gallery"><figure class="service-proof-item service-artwork-item"><img src="'+artwork.image+'" alt="'+artwork.alt+'" loading="eager" decoding="async"><figcaption>SERVICE OVERVIEW</figcaption></figure><figure class="service-proof-item service-evidence-item"><img src="'+p.image+'" alt="'+p.label+' analytics evidence" loading="eager" decoding="async"><figcaption>CASE STUDY EVIDENCE</figcaption></figure></div>';
    proof.querySelector('[data-proof-project]').addEventListener('click',()=>{
     closeService();
     const card=$('.project-card[data-project="'+p.project+'"]');
@@ -153,6 +160,7 @@
   next.textContent='Next: '+serviceDetails[nextIndex].title+' →';
   next.onclick=()=>openService(nextIndex);
   serviceModal.querySelector('.service-modal-panel').scrollTop=0;
+  await Promise.all([serviceImageReady[index],serviceImageReady[index+6]]);
   serviceModal.classList.add('open');
   serviceModal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
