@@ -203,19 +203,54 @@
  startProjectCarousel();
  $$('.filter').forEach(btn=>btn.addEventListener('click',()=>{if(projectCarousel)projectCarousel.scrollTo({left:0,behavior:'smooth'})}));
 
- // Service package detail popups.
- const packageInfo=[
-  {title:'Trial Project — $30',label:'YOUTUBE SEO PACKAGE',desc:'A trial YouTube SEO project to experience the optimization process before scaling to more videos.',scope:'Package price: $30. Reference rate: $15 per video.'},
-  {title:'Basic Package — $120',label:'YOUTUBE SEO PACKAGE',desc:'A larger YouTube SEO package for creators ready to optimize more videos at a lower per-video rate.',scope:'Package price: $120. Reference rate: $12 per video.'},
-  {title:'Premium Package — $300',label:'YOUTUBE SEO PACKAGE',desc:'The best-value YouTube SEO package for a broader set of video optimizations.',scope:'Package price: $300. Reference rate: $10 per video.'},
-  {title:'Trial — $12',label:'THUMBNAIL DESIGN PACKAGE',desc:'A trial thumbnail design order to get started with the thumbnail service.',scope:'Package price: $12. Reference rate: $6 per thumbnail.'},
-  {title:'Weekly — $40',label:'THUMBNAIL DESIGN PACKAGE',desc:'A weekly thumbnail design package for a consistent publishing schedule.',scope:'Package price: $40. Reference rate: $4 per thumbnail.'},
-  {title:'Monthly — $100',label:'THUMBNAIL DESIGN PACKAGE',desc:'The best-value monthly thumbnail design package for ongoing content publishing.',scope:'Package price: $100. Reference rate: $3.33 per thumbnail.'}
- ];
+ // Service package detail popups — one controller for YouTube SEO and Thumbnail Design.
+ const packageData={
+  0:{title:'Trial Project',price:'$30',label:'YOUTUBE SEO PACKAGE',meta:['2 videos · one-time','≈ $15 per video'],items:['Complete SEO optimization of 2 videos','Keyword research and search intent targeting','Optimized titles and descriptions','Tags and metadata optimization','See the real improvement before you commit']},
+  1:{title:'Basic Package',price:'$120',label:'YOUTUBE SEO PACKAGE',meta:['10 videos · weekly','≈ $12 per video'],items:['Keyword research and search intent targeting','Optimized titles and descriptions','Tags and metadata optimization','Thumbnail keyword alignment']},
+  2:{title:'Premium Package',price:'$300',label:'YOUTUBE SEO PACKAGE',meta:['30 videos · monthly','≈ $10 per video'],items:['30 videos a month: your best older videos (to revive their reach) plus all new uploads','Channel description and keyword optimization','Playlist organization and SEO','Full video library audit and optimization','Suggested-video and related-content targeting','Ongoing keyword tracking and performance monitoring','Priority support and a monthly strategy call'],branding:['Logo and channel banner design','Channel trailer and About section','Consistent colors and fonts with a simple brand guide']},
+  3:{title:'Trial',price:'$12',label:'THUMBNAIL DESIGN PACKAGE',meta:['2 thumbnails · one-time','≈ $6 per thumbnail'],items:['2 custom thumbnails for your videos','Clear, readable text and strong color contrast','Ready to upload to YouTube','See the quality before you commit'],note:'If you want any changes to this package, we can make them.'},
+  4:{title:'Weekly',price:'$40',label:'THUMBNAIL DESIGN PACKAGE',meta:['10 thumbnails · weekly','≈ $4 per thumbnail'],items:['10 custom thumbnails every week','One consistent style across all thumbnails','Clear, readable text and strong color contrast','Ready to upload to YouTube'],note:'If you want any changes to this package, we can make them.'},
+  5:{title:'Monthly',price:'$100',label:'THUMBNAIL DESIGN PACKAGE',meta:['30 thumbnails · monthly','≈ $3.33 per thumbnail'],items:['30 custom thumbnails every month','One consistent style across the whole month','Clear, readable text and strong color contrast','Ready to upload to YouTube','Best price per thumbnail'],note:'If you want any changes to this package, we can make them.'}
+ };
  const packageModal=$('#packageModal');
- $$('[data-package-card]').forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('a'))return;const i=Number(card.dataset.packageCard),d=packageInfo[i];if(!d||!packageModal)return;$('#packageModalKicker').textContent=d.label;$('#packageModalTitle').textContent=d.title;$('#packageModalDescription').textContent=d.desc;$('#packageModalScope').textContent=d.scope;const cta=$('#packageModalCta');cta.textContent='Order Now ↗';cta.dataset.package=i<3?`YouTube SEO — ${d.title}`:`Thumbnail Design — ${d.title}`;packageModal.classList.add('open');packageModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}));
+ const packageNext=$('#packageModalBudgetCta');
+ let activePackageIndex=0;
+ const packageNextIndex={0:1,1:2,2:0,3:4,4:5,5:3};
+ const packageNextLabels={0:'Next: Basic Package→',1:'Next: Premium Package→',2:'Next: Trial Project→',3:'Next: Weekly→',4:'Next: Monthly→',5:'Next: Trial→'};
  const closePackage=()=>{packageModal?.classList.remove('open');packageModal?.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+ const openPackage=(index)=>{
+  const d=packageData[index];if(!d||!packageModal)return;
+  activePackageIndex=index;
+  $('#packageModalKicker').textContent=d.label;
+  $('#packageModalTitle').textContent=d.title+' — '+d.price;
+  $('#packageModalDescription').textContent='Here is what is included in this package.';
+  const content=$('#packageDetailContent');content.replaceChildren();
+  const meta=document.createElement('div');meta.className='package-meta';
+  d.meta.forEach((value,i)=>{const item=document.createElement('span');item.textContent=value;if(i===1)item.classList.add('package-rate');meta.append(item)});
+  const heading=document.createElement('h3');heading.textContent='What is included';
+  const list=document.createElement('ul');d.items.forEach(value=>{const li=document.createElement('li');li.textContent=value;list.append(li)});
+  content.append(meta,heading,list);
+  if(d.branding){const subhead=document.createElement('h3');subhead.className='package-subhead';subhead.textContent='Channel Branding included';const brandingList=document.createElement('ul');d.branding.forEach(value=>{const li=document.createElement('li');li.textContent=value;brandingList.append(li)});content.append(subhead,brandingList)}
+  $('#packageModalScope').textContent=d.note||'Have a specific budget or a bigger project? Prices are open to discussion.';
+  const cta=$('#packageModalCta');cta.textContent='Order Now ↗';cta.dataset.package=(index<3?'YouTube SEO — ':'Thumbnail Design — ')+d.title;
+  if(packageNext){packageNext.textContent=packageNextLabels[index];packageNext.dataset.currentPackage=String(index)}
+  packageModal.classList.add('open');packageModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ };
+ $$('[data-package-card]').forEach(card=>{
+  const activate=()=>openPackage(Number(card.dataset.packageCard));
+  card.addEventListener('click',activate);
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
+ });
+ packageNext?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const next=packageNextIndex[activePackageIndex];if(next!==undefined)openPackage(next)});
  $$('[data-package-close]').forEach(el=>el.addEventListener('click',closePackage));
+ $('#packageModalCta')?.addEventListener('click',()=>{
+  const requested=$('#packageModalCta').dataset.package;
+  const service=$('#contactForm select[name=service]');const message=$('#contactForm textarea[name=message]');
+  if(service){service.value=requested.startsWith('Thumbnail Design')?'Thumbnail Design':'YouTube SEO — Video Optimization'};
+  if(message)message.value='I would like to order '+requested+'. Please share the next steps.';
+  closePackage();
+ });
+ // Custom Quote service data restored from the supplied original source.
  const customServiceDetails=[
   {title:'Video Editing',desc:'Turn raw footage into clear, engaging videos with clean cuts, pacing, transitions, audio balancing and polished finishing—ready for your chosen platform.',scope:'Typical scope: footage review, editing, basic audio and colour correction, and export in the agreed format.'},
   {title:'Facebook Ads',desc:'Plan and manage targeted Facebook campaigns to reach relevant audiences, test creative directions and generate leads, enquiries or sales.',scope:'Typical scope: campaign strategy, audience setup, ad configuration, monitoring and performance reporting. Ad spend is separate.'},
