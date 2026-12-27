@@ -38,7 +38,7 @@
  const openProject=(index)=>{activeProjectIndex=(index+projects.length)%projects.length;const p=projects[activeProjectIndex];$('#modalKicker').textContent='CASE STUDY 0'+(activeProjectIndex+1);$('#modalTitle').textContent=p.title;$('#modalNumbers').innerHTML=`<div><span>BEFORE</span><br><strong>${p.before}</strong></div><b style="color:var(--teal)">→</b><div><span>AFTER</span><br><strong>${p.after}</strong></div>`;$('#modalDescription').textContent=p.desc;const oldImg=$('#modalEvidence');if(oldImg)oldImg.remove();const evidence=document.createElement('img');evidence.id='modalEvidence';evidence.src=p.image;evidence.alt='Supporting YouTube Studio analytics screenshot for '+p.title;evidence.style='width:100%;height:auto;max-height:300px;object-fit:contain;background:#fff;margin:8px 0 18px';$('#modalDescription').after(evidence);const nextIndex=(activeProjectIndex+1)%projects.length;$('#modalNext').textContent='Next: Case Study 0'+(nextIndex+1)+' →';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
  $$('.project-card').forEach(card=>card.addEventListener('click',()=>openProject(Number(card.dataset.project))));
  $('#modalNext')?.addEventListener('click',()=>openProject(activeProjectIndex+1));
- const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''};$$('[data-close]').forEach(el=>el.addEventListener('click',closeModal));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closePackage();closeService();closeProcess()}});$('#modalCta').addEventListener('click',closeModal);
+ const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''};$$('[data-close]').forEach(el=>el.addEventListener('click',closeModal));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closePackage();closeCustomService();closeService();closeProcess()}});$('#modalCta').addEventListener('click',closeModal);
 
  // Service detail modals — each card opens a focused scope, process and relevant proof.
  const serviceDetails=[
@@ -227,10 +227,30 @@
   {title:'Social Media Marketing',desc:'Create a coordinated social media approach to improve brand presence, publish with purpose and build stronger audience relationships.',scope:'Typical scope: platform strategy, content planning, publishing direction, audience engagement guidance and reporting.'},
   {title:'Email Marketing',desc:'Use relevant, well-structured email communication to nurture subscribers, share useful updates and support customer journeys.',scope:'Typical scope: campaign planning, audience segmentation guidance, email copy, sequence structure and performance review.'}
  ];
+ // Custom Quote uses its own modal and controls; it never touches the package modal.
+ const customModal=$('#customServiceModal');
  let activeCustomServiceIndex=0;
- const showCustomService=(index)=>{activeCustomServiceIndex=(index+customServiceDetails.length)%customServiceDetails.length;const d=customServiceDetails[activeCustomServiceIndex];$('#packageModalKicker').textContent='OTHER SERVICES · CUSTOM QUOTE';$('#packageModalTitle').textContent=d.title;$('#packageModalDescription').textContent=d.desc;$('#packageModalScope').textContent=d.scope;const cta=$('#packageModalCta');cta.dataset.package=d.title+' — Custom Quote';cta.textContent='Get a Quote ↗';const next=$('#packageModalBudgetCta');next.textContent=`Next: ${customServiceDetails[(activeCustomServiceIndex+1)%customServiceDetails.length].title} →`;next.dataset.action='next-custom-service';};
- $$('.custom-service-card').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();const index=Number(card.dataset.customService);if(!customServiceDetails[index]||!packageModal)return;showCustomService(index);packageModal.classList.add('open');packageModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}));
- $('#packageModalBudgetCta')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showCustomService(activeCustomServiceIndex+1);});
+ const closeCustomService=()=>{customModal?.classList.remove('open');customModal?.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+ const showCustomService=(index)=>{
+  activeCustomServiceIndex=(index+customServiceDetails.length)%customServiceDetails.length;
+  const d=customServiceDetails[activeCustomServiceIndex];
+  if(!d||!customModal)return;
+  $('#customServiceModalKicker').textContent='OTHER SERVICES · CUSTOM QUOTE';
+  $('#customServiceModalTitle').textContent=d.title;
+  $('#customServiceModalDescription').textContent=d.desc;
+  $('#customServiceModalScope').textContent=d.scope;
+  const cta=$('#customServiceModalCta');
+  cta.dataset.package=d.title+' — Custom Quote';
+  cta.textContent='Get a Quote ↗';
+  $('#customServiceModalNext').textContent=`Next: ${customServiceDetails[(activeCustomServiceIndex+1)%customServiceDetails.length].title} →`;
+  customModal.classList.add('open');
+  customModal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+ };
+ $$('.custom-service-card').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();const index=Number(card.dataset.customService);if(!customServiceDetails[index]||!customModal)return;showCustomService(index);}));
+ $('#customServiceModalNext')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showCustomService(activeCustomServiceIndex+1);});
+ $$('[data-custom-service-close]').forEach(el=>el.addEventListener('click',closeCustomService));
+ $('#customServiceModalCta')?.addEventListener('click',()=>{const requested=$('#customServiceModalCta').dataset.package;const service=$('#contactForm select[name=service]');const message=$('#contactForm textarea[name=message]');if(service){const lead=requested.split('—')[0].trim().toLowerCase();const option=[...service.options].find(o=>o.text.toLowerCase().includes(lead));service.value=option?option.value:'Other / not sure yet';}if(message)message.value=`I'm interested in: ${requested}. Please share the scope and a custom quote.`;closeCustomService();});
  $('#packageModalCta')?.addEventListener('click',()=>{const requested=$('#packageModalCta').dataset.package;const service=$('#contactForm select[name=service]');const message=$('#contactForm textarea[name=message]');if(service){const lead=requested.split('—')[0].trim().toLowerCase();const option=[...service.options].find(o=>o.text.toLowerCase().includes(lead));service.value=option?option.value:'Other / not sure yet';}if(message)message.value=`I'm interested in: ${requested}. Please share the scope and a custom quote.`;closePackage();});
 
  // Pricing cards preselect the requested service in the contact form.

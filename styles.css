@@ -78,7 +78,7 @@
 .pricing-intro h2 em,.pricing-subgroup h2 em{font-style:normal;color:var(--gold)}
 .pricing-intro>p,.pricing-subgroup>p{font-size:13px;color:#a8a8a8;line-height:1.7;margin:0;max-width:760px}
 .price-orbit{position:absolute;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#e3bd59,#a97820);color:white;font-weight:800;font-size:15px;box-shadow:0 5px 22px rgba(118,85,25,.35)}
-.coin-one{right:8px;top:2px;animation:priceCoinFloat 2.7s ease-in-out infinite}.coin-two{right:142px;top:65px;width:25px;height:25px;font-size:11px;animation:priceCoinFloat 2.35s ease-in-out -1.05s infinite}.coin-three{right:42px;top:126px;width:29px;height:29px;font-size:12px;animation:priceCoinFloat 2.55s ease-in-out -.55s infinite}
+.coin-one{right:8px;top:2px;animation:priceCoinFloat 2.7s ease-in-out infinite}.coin-two{right:193px;top:6.5px;width:25px;height:25px;font-size:11px;animation:priceCoinFloat 2.35s ease-in-out -1.05s infinite}.coin-three{right:42px;top:126px;width:29px;height:29px;font-size:12px;animation:priceCoinFloat 2.55s ease-in-out -.55s infinite}
 @keyframes priceCoinFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .reference-price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .reference-price-card{position:relative;min-height:142px;background:#171719;border:1px solid #303034;border-radius:12px;padding:21px 22px 17px;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}

@@ -501,7 +501,27 @@
 .whatsapp-float{display:grid!important;place-items:center!important;width:56px!important;height:56px!important;background:#25D366!important;color:#fff!important;border-radius:50%!important;z-index:9999!important}
 .whatsapp-float svg{display:block!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;fill:#fff!important;overflow:visible!important}
 .whatsapp-float svg path{fill:#fff!important;stroke:none!important;opacity:1!important}
-</style></head>
+</style><style id="mobile-organic-growth-card-spacing">
+/* Mobile-only: give the Organic Growth badge its own row below the portrait. */
+@media (max-width:760px){
+  .home-hero-premium .home-hero-visual{
+    min-height:430px;
+    padding-bottom:66px;
+  }
+  .home-hero-premium .home-portrait-label{bottom:76px}
+  .home-hero-premium .home-float-bottom{
+    left:50%;right:auto;bottom:0;
+    transform:translateX(-50%);
+    animation:none;
+    white-space:nowrap;
+  }
+}
+@media (max-width:430px){
+  .home-hero-premium .home-hero-visual{min-height:395px;padding-bottom:62px}
+  .home-hero-premium .home-portrait-label{bottom:72px}
+}
+</style>
+</head>
 <body>
 <div class="topline"></div>
 <header class="header" id="top">
@@ -716,7 +736,8 @@
 <small>© <span id="year"></span> Maimunur SEO. All rights reserved.</small>
 </footer>
 <a aria-label="Chat with Maimunur on WhatsApp" class="whatsapp-float" href="https://wa.me/8801710490217" id="whatsappLink" rel="noopener noreferrer" target="_blank" title="Chat on WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" focusable="false" width="32" height="32"><path fill="#ffffff" d="M20.52 3.48A11.8 11.8 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.16 1.6 5.97L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.88-5.33 11.89-11.88a11.8 11.8 0 0 0-3.48-8.44ZM12.1 21.78h-.01a9.88 9.88 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.89-9.89a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.89 7c0 5.45-4.43 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.18.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.2 5.07 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.17-1.29.1-1.41-.07-.13-.27-.2-.57-.35Z"/></svg></a>
-<div aria-hidden="true" class="modal" id="packageModal"><div class="modal-backdrop" data-package-close=""></div><div aria-labelledby="packageModalTitle" aria-modal="true" class="modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-package-close="">×</button><span class="kicker" id="packageModalKicker">SERVICE PACKAGE</span><h2 id="packageModalTitle">Package details</h2><p id="packageModalDescription"></p><div class="package-detail-content" id="packageDetailContent"></div><div class="modal-note" id="packageModalScope">Final scope and quote are confirmed after discussing your project.</div><div class="package-modal-actions"><a class="btn btn-gold" href="#contact" id="packageModalCta">Order Now ↗</a><button class="btn package-budget-btn" type="button" id="packageModalBudgetCta">Next: Facebook Ads →</button></div></div></div>
+<div aria-hidden="true" class="modal" id="packageModal"><div class="modal-backdrop" data-package-close=""></div><div aria-labelledby="packageModalTitle" aria-modal="true" class="modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-package-close="">×</button><span class="kicker" id="packageModalKicker">SERVICE PACKAGE</span><h2 id="packageModalTitle">Package details</h2><p id="packageModalDescription"></p><div class="package-detail-content" id="packageDetailContent"></div><div class="modal-note" id="packageModalScope">Final scope and quote are confirmed after discussing your project.</div><div class="package-modal-actions"><a class="btn btn-gold" href="#contact" id="packageModalCta">Order Now ↗</a><button class="btn package-budget-btn" type="button" id="packageModalBudgetCta">Next: Basic Package→</button></div></div></div>
+<div aria-hidden="true" class="modal" id="customServiceModal"><div class="modal-backdrop" data-custom-service-close=""></div><div aria-labelledby="customServiceModalTitle" aria-modal="true" class="modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-custom-service-close="">×</button><span class="kicker" id="customServiceModalKicker">OTHER SERVICES · CUSTOM QUOTE</span><h2 id="customServiceModalTitle">Service details</h2><p id="customServiceModalDescription"></p><div class="modal-note" id="customServiceModalScope"></div><div class="package-modal-actions"><a class="btn btn-gold" href="#contact" id="customServiceModalCta">Get a Quote ↗</a><button class="btn package-budget-btn" type="button" id="customServiceModalNext">Next: Facebook Ads →</button></div></div></div>
 <div aria-hidden="true" class="modal" id="projectModal"><div class="modal-backdrop" data-close=""></div><div aria-labelledby="modalTitle" aria-modal="true" class="modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-close="">×</button><span class="kicker" id="modalKicker">CASE STUDY</span><h2 id="modalTitle">Project details</h2><div class="modal-numbers" id="modalNumbers"></div><p id="modalDescription"></p><div class="modal-note">For a complete verified case study, add the original YouTube Studio analytics screenshots, date range and exact optimization scope.</div><div class="case-study-modal-actions"><a class="btn btn-gold" href="#contact" id="modalCta">Discuss a similar project ↗</a><button class="btn btn-outline" id="modalNext" type="button">Next: Case Study →</button></div></div></div>
 <div aria-hidden="true" class="modal process-modal" id="processModal"><div class="modal-backdrop" data-process-close=""></div><div aria-labelledby="processModalTitle" aria-modal="true" class="modal-panel process-modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-process-close="">×</button><span class="kicker" id="processModalKicker">HOW I WORK · STAGE 01</span><h2 id="processModalTitle">Channel Discovery</h2><p id="processModalIntro"></p><div class="process-modal-content"><div><h3>WHAT HAPPENS</h3><ul id="processModalSteps"></ul></div><div><h3>WHAT I NEED FROM YOU</h3><p id="processModalInput"></p><h3>WHAT YOU GET</h3><p id="processModalOutput"></p></div></div><div class="process-modal-portfolio" id="processModalPortfolio"></div><div class="process-modal-actions"><a class="btn btn-gold" href="#contact" id="processModalQuote">Get a Quote</a><button class="btn process-next-btn" id="processModalNext" type="button">Next: Keyword Strategy →</button></div></div></div>
 <div aria-hidden="true" class="modal service-modal" id="serviceModal"><div class="modal-backdrop" data-service-close=""></div><div aria-labelledby="serviceModalTitle" aria-modal="true" class="modal-panel service-modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-service-close="">×</button><span class="kicker" id="serviceModalKicker">YOUTUBE SEO SERVICE</span><h2 id="serviceModalTitle">Service details</h2><p id="serviceModalIntro"></p><div class="service-modal-columns"><div class="service-included-column"><h3>WHAT'S INCLUDED</h3><ul id="serviceModalIncluded"></ul></div><div class="service-best-column"><h3>BEST FOR</h3><p id="serviceModalBestFor"></p></div></div><div class="service-proof" id="serviceProof"></div><div class="service-modal-actions"><a class="btn btn-gold" href="#contact" id="serviceModalQuote">Get a Quote</a><button class="btn service-next-btn" id="serviceModalNext" type="button">Next: Video Metadata Optimization →</button></div></div></div>
@@ -753,9 +774,17 @@
   if(d.branding){const bh=document.createElement('h3');bh.className='package-subhead';bh.textContent='Channel Branding included';const bu=document.createElement('ul');d.branding.forEach(v=>{const li=document.createElement('li');li.textContent=v;bu.append(li)});content.append(bh,bu)}
   scope.textContent=d.note||'Have a specific budget or a bigger project? Prices are open to discussion.';
   cta.textContent='Order Now ↗';cta.dataset.packageOrder=d.title;
+  if(nextButton){nextButton.dataset.currentPackage=id;nextButton.dataset.action='next-package';updateNextLabel(id);}
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
  }
  function closePackage(){if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}
+ const nextButton=document.getElementById('packageModalBudgetCta');
+ const nextPackage={0:1,1:2,2:0,3:4,4:5,5:3};
+ function updateNextLabel(id){
+  const labels={0:'Next: Basic Package→',1:'Next: Premium Package→',2:'Next: Trial Project→',3:'Next: Weekly→',4:'Next: Monthly→',5:'Next: Trial→'};
+  if(nextButton)nextButton.textContent=labels[id]||'';
+ }
+ nextButton?.addEventListener('click',e=>{if(nextButton.dataset.action!=='next-package')return;e.preventDefault();e.stopImmediatePropagation();const current=Number(nextButton.dataset.currentPackage);const next=nextPackage[current];if(next!==undefined)openPackage(next);});
  document.querySelectorAll('[data-package-card]').forEach(card=>{
   const activate=()=>openPackage(card.dataset.packageCard);
   card.addEventListener('click',activate);
@@ -798,7 +827,7 @@
 (function(){
   const stages = [
     {
-      title:"Discover",
+      title:"Channel Discovery",
       subtitle:"We review your goals, audience and current setup.",
       intro:"This is where we get clear on where your channel stands and where you want it to go.",
       items:[
@@ -809,10 +838,10 @@
       ],
       input:"Your YouTube channel or video link, your main goal, and view access to analytics or screenshots if available.",
       output:"A clear picture of your current position, the main issues and the opportunities worth pursuing.",
-      next:"Strategy"
+      next:"Keyword Strategy"
     },
     {
-      title:"Strategy",
+      title:"Keyword Strategy",
       subtitle:"A clear data-backed plan tailored to your channel.",
       intro:"Research findings turn into a practical step-by-step plan built around the right audience and topics.",
       items:[
@@ -823,10 +852,10 @@
       ],
       input:"Your feedback on the plan, preferred topics, publishing schedule and any brand or content rules I should follow.",
       output:"A written SEO direction with clear priorities, deliverables and an agreed scope before work begins.",
-      next:"Execute"
+      next:"SEO Implementation"
     },
     {
-      title:"Execute",
+      title:"SEO Implementation",
       subtitle:"Optimization and implementation with focused delivery.",
       intro:"I do the hands-on SEO work and keep you updated as the improvements are applied.",
       items:[
@@ -837,10 +866,10 @@
       ],
       input:"Video links, any required assets or brand guidelines, and timely feedback or approval on key items.",
       output:"Completed, audience-focused YouTube SEO improvements ready to support stronger discoverability.",
-      next:"Report"
+      next:"Performance Review"
     },
     {
-      title:"Report",
+      title:"Performance Review",
       subtitle:"Transparent results and clear next steps.",
       intro:"We look at the available numbers together, learn from the results and decide what should happen next.",
       items:[
@@ -851,7 +880,7 @@
       ],
       input:"Your thoughts on the results, business priorities and what you want to focus on next.",
       output:"An honest performance review and a prioritized plan for the next optimization cycle. Results vary by channel, content and audience; rankings or views are not guaranteed.",
-      next:""
+      next:"Channel Discovery"
     }
   ];
   const modal=document.getElementById('processModal');
@@ -859,7 +888,7 @@
   const $=id=>document.getElementById(id);
   let current=0;
   function render(index){
-    current=Math.max(0,Math.min(3,index));
+    current=((index%stages.length)+stages.length)%stages.length;
     const d=stages[current];
     $('processModalKicker').textContent='HOW I WORK · STAGE 0'+(current+1);
     $('processModalTitle').textContent=d.title;
