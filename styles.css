@@ -281,3 +281,531 @@ body[data-theme="vibrant-violet"]{--quote-panel-text:#fffaff;--quote-panel-muted
   color:var(--gold2)!important;
   transform:translateY(-2px);
 }
+
+/* VIDEO-INSPIRED INTERACTION — all seven themes use the active theme tokens. */
+:root { --theme-motion: 260ms cubic-bezier(.2,.75,.25,1); }
+body { transition: background-color 220ms ease, color 220ms ease; }
+.service-card,
+.process-step,
+.project-card,
+.custom-service-card,
+.price-card,
+.core-skill-card,
+.portrait-card {
+  position: relative;
+  isolation: isolate;
+  transition: transform var(--theme-motion), border-color var(--theme-motion), box-shadow var(--theme-motion), background-color var(--theme-motion) !important;
+}
+.service-card::after,
+.process-step::after,
+.project-card::after,
+.custom-service-card::after,
+.price-card::after,
+.core-skill-card::after,
+.portrait-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gold);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 22%, transparent),
+              0 10px 34px color-mix(in srgb, var(--gold) 18%, transparent),
+              0 0 26px color-mix(in srgb, var(--gold) 13%, transparent);
+  transition: opacity var(--theme-motion);
+  z-index: 2;
+}
+.service-card:hover,
+.service-card:focus-within,
+.process-step:hover,
+.process-step:focus-within,
+.project-card:hover,
+.project-card:focus-within,
+.custom-service-card:hover,
+.custom-service-card:focus-within,
+.price-card:hover,
+.price-card:focus-within,
+.core-skill-card:hover,
+.core-skill-card:focus-within,
+.portrait-card:hover,
+.portrait-card:focus-within {
+  transform: translateY(-5px);
+  border-color: var(--gold) !important;
+  box-shadow: 0 14px 38px color-mix(in srgb, var(--gold) 12%, transparent);
+}
+.service-card:hover::after,
+.service-card:focus-within::after,
+.process-step:hover::after,
+.process-step:focus-within::after,
+.project-card:hover::after,
+.project-card:focus-within::after,
+.custom-service-card:hover::after,
+.custom-service-card:focus-within::after,
+.price-card:hover::after,
+.price-card:focus-within::after,
+.core-skill-card:hover::after,
+.core-skill-card:focus-within::after,
+.portrait-card:hover::after,
+.portrait-card:focus-within::after { opacity: 1; }
+.service-card.featured {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--gold) 13%, var(--panel)), var(--panel) 72%) !important;
+  border-color: color-mix(in srgb, var(--gold) 42%, var(--line)) !important;
+}
+.theme-option[aria-pressed="true"] {
+  outline: 1px solid color-mix(in srgb, var(--gold) 58%, transparent);
+  outline-offset: -1px;
+}
+@media (hover: none) {
+  .service-card:active,
+  .process-step:active,
+  .project-card:active,
+  .custom-service-card:active,
+  .price-card:active,
+  .core-skill-card:active,
+  .portrait-card:active { border-color: var(--gold) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card, .process-step, .project-card, .custom-service-card,
+  .price-card, .core-skill-card, .portrait-card,
+  .service-card::after, .process-step::after, .project-card::after,
+  .custom-service-card::after, .price-card::after, .core-skill-card::after,
+  .portrait-card::after { transition: none !important; }
+}
+
+/* PRICE SECTION — inherit the active accent palette across all seven themes. */
+.pricing-reference {
+  --price-accent: var(--gold);
+  --price-accent-bright: var(--gold2);
+  --price-accent-soft: color-mix(in srgb, var(--gold) 16%, transparent);
+  --price-card-bg: var(--panel);
+}
+.pricing-pill {
+  color: var(--gold2);
+  background: color-mix(in srgb, var(--panel2) 88%, var(--gold) 4%);
+  border-color: var(--line);
+}
+.pricing-intro > p,
+.pricing-subgroup > p { color: var(--muted); }
+.price-orbit {
+  background: linear-gradient(145deg, var(--gold2), var(--gold));
+  color: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--gold2) 65%, transparent);
+  box-shadow: 0 5px 22px color-mix(in srgb, var(--gold) 28%, transparent),
+              0 0 18px color-mix(in srgb, var(--gold) 15%, transparent);
+  transition: background var(--theme-motion), color var(--theme-motion), box-shadow var(--theme-motion);
+}
+.reference-price-card {
+  background: var(--price-card-bg);
+  border-color: var(--line);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  transition: transform var(--theme-motion), border-color var(--theme-motion),
+              box-shadow var(--theme-motion), background-color var(--theme-motion);
+}
+.reference-price-card:hover,
+.reference-price-card:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 13px 32px color-mix(in srgb, var(--gold) 17%, transparent);
+}
+.reference-price-card.reference-best {
+  border-color: color-mix(in srgb, var(--gold) 70%, var(--line));
+  box-shadow: 0 7px 25px color-mix(in srgb, var(--gold) 12%, transparent);
+}
+.reference-card-top h3 { color: var(--text); }
+.reference-badge {
+  background: linear-gradient(120deg, var(--gold2), var(--gold));
+  color: var(--bg);
+}
+.reference-price,
+.scope-bars strong {
+  color: var(--gold2);
+  transition: color var(--theme-motion);
+}
+.reference-price::first-letter,
+.scope-bars strong::first-letter { color: var(--teal); }
+.reference-price-sub,
+.reference-price-card > p { color: var(--gold); }
+.scope-bars { color: var(--text); }
+.scope-bars > b { color: var(--muted); }
+.scope-bars i { background: var(--panel2); }
+.scope-bars u { background: linear-gradient(90deg, var(--gold2), var(--gold), var(--teal)); }
+.custom-service-grid > a {
+  border-color: var(--line);
+  background: var(--panel);
+}
+.custom-service-grid > a:hover { border-color: var(--gold); }
+.custom-service-grid b { color: var(--text); }
+.custom-service-grid small { color: var(--muted); }
+.pricing-budget-line,
+.pricing-disclaimer { color: var(--muted); }
+.reference-discuss-btn {
+  background: linear-gradient(120deg, var(--gold2), var(--gold));
+  color: var(--bg);
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--gold) 18%, transparent);
+}
+.pricing-gold-panel {
+  background: linear-gradient(110deg, var(--gold2), var(--gold));
+  color: var(--bg);
+}
+.pricing-gold-panel h2,
+.pricing-gold-panel > p,
+.pricing-steps b,
+.pricing-steps strong { color: var(--bg); }
+.pricing-steps > div {
+  border-color: color-mix(in srgb, var(--bg) 25%, transparent);
+  background: color-mix(in srgb, var(--bg) 9%, transparent);
+}
+.pricing-panel-btn { background: var(--panel); color: var(--text); }
+.pricing-gold-panel .pricing-panel-actions .audit-btn {
+  background: var(--teal);
+  color: var(--bg);
+  border-color: var(--teal);
+}
+.pricing-gold-panel .pricing-panel-actions .audit-btn:hover,
+.pricing-gold-panel .pricing-panel-actions .audit-btn:focus-visible {
+  background: var(--gold2);
+  border-color: var(--gold2);
+  color: var(--bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .price-orbit, .reference-price-card, .reference-price, .scope-bars strong { transition: none !important; }
+}
+
+
+
+/* Animated card accent inspired by the supplied reference video.
+   The colors inherit from the active theme through --gold / --teal. */
+.service-card,
+.price-card,
+.project-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: var(--line);
+}
+
+.service-card::before,
+.price-card::before,
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--card-accent-angle, 0deg),
+    transparent 0deg,
+    var(--teal) 45deg,
+    var(--gold2) 95deg,
+    transparent 150deg,
+    transparent 230deg,
+    var(--gold) 285deg,
+    transparent 330deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .25s ease;
+}
+
+.service-card::after,
+.price-card::after,
+.project-card::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: -42%;
+  width: 42%;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--gold2) 35%, var(--teal) 75%, transparent);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--gold) 65%, transparent),
+              0 0 18px color-mix(in srgb, var(--teal) 45%, transparent);
+}
+
+.service-card:hover::before,
+.price-card:hover::before,
+.project-card:hover::before,
+.service-card:focus-within::before,
+.price-card:focus-within::before,
+.project-card:focus-within::before {
+  opacity: 1;
+  animation: cardPerimeterSpin 2.4s linear infinite;
+}
+
+.service-card:hover::after,
+.price-card:hover::after,
+.project-card:hover::after,
+.service-card:focus-within::after,
+.price-card:focus-within::after,
+.project-card:focus-within::after {
+  opacity: 1;
+  animation: cardTopSweep 1.55s ease-in-out infinite;
+}
+
+@keyframes cardPerimeterSpin {
+  to { --card-accent-angle: 360deg; }
+}
+@property --card-accent-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes cardTopSweep {
+  0% { left: -42%; }
+  100% { left: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card:hover::before,
+  .price-card:hover::before,
+  .project-card:hover::before,
+  .service-card:hover::after,
+  .price-card:hover::after,
+  .project-card:hover::after {
+    animation: none;
+  }
+}
+
+
+
+
+/* Extend the same animated accent treatment to the remaining compact and large cards. */
+.core-skill-card,
+.custom-service-card,
+.reference-price-card,
+.review-card,
+.home-float-card,
+.stat {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.core-skill-card::before,
+.custom-service-card::before,
+.reference-price-card::before,
+.review-card::before,
+.home-float-card::before,
+.stat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--card-accent-angle, 0deg),
+    transparent 0deg,
+    var(--teal) 45deg,
+    var(--gold2) 95deg,
+    transparent 150deg,
+    transparent 230deg,
+    var(--gold) 285deg,
+    transparent 330deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .25s ease;
+}
+
+.core-skill-card::after,
+.custom-service-card::after,
+.reference-price-card::after,
+.review-card::after,
+.home-float-card::after,
+.stat::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: -42%;
+  width: 42%;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--gold2) 35%, var(--teal) 75%, transparent);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--gold) 65%, transparent),
+              0 0 18px color-mix(in srgb, var(--teal) 45%, transparent);
+}
+
+.core-skill-card > *,
+.custom-service-card > *,
+.reference-price-card > *,
+.review-card > *,
+.home-float-card > *,
+.stat > * {
+  position: relative;
+  z-index: 1;
+}
+
+.core-skill-card:hover::before,
+.custom-service-card:hover::before,
+.reference-price-card:hover::before,
+.review-card:hover::before,
+.home-float-card:hover::before,
+.stat:hover::before,
+.core-skill-card:focus-within::before,
+.custom-service-card:focus-within::before,
+.reference-price-card:focus-within::before,
+.review-card:focus-within::before,
+.home-float-card:focus-within::before,
+.stat:focus-within::before {
+  opacity: 1;
+  animation: cardPerimeterSpin 2.4s linear infinite;
+}
+
+.core-skill-card:hover::after,
+.custom-service-card:hover::after,
+.reference-price-card:hover::after,
+.review-card:hover::after,
+.home-float-card:hover::after,
+.stat:hover::after,
+.core-skill-card:focus-within::after,
+.custom-service-card:focus-within::after,
+.reference-price-card:focus-within::after,
+.review-card:focus-within::after,
+.home-float-card:focus-within::after,
+.stat:focus-within::after {
+  opacity: 1;
+  animation: cardTopSweep 1.55s ease-in-out infinite;
+}
+
+
+
+
+/* Large highlighted pricing panel uses the same animated perimeter and top sweep. */
+.pricing-gold-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.pricing-gold-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(from var(--card-accent-angle, 0deg),
+    transparent 0deg, var(--teal) 45deg, var(--gold2) 95deg,
+    transparent 150deg, transparent 230deg, var(--gold) 285deg, transparent 330deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .25s ease;
+}
+.pricing-gold-panel::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: -42%;
+  width: 42%;
+  height: 4px;
+  border-radius: 0 0 5px 5px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--gold2) 35%, var(--teal) 75%, transparent);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--gold) 65%, transparent),
+              0 0 18px color-mix(in srgb, var(--teal) 45%, transparent);
+}
+.pricing-gold-panel > * { position: relative; z-index: 1; }
+.pricing-gold-panel:hover::before,
+.pricing-gold-panel:focus-within::before {
+  opacity: 1;
+  animation: cardPerimeterSpin 2.4s linear infinite;
+}
+.pricing-gold-panel:hover::after,
+.pricing-gold-panel:focus-within::after {
+  opacity: 1;
+  animation: cardTopSweep 1.55s ease-in-out infinite;
+}
+
+
+
+
+/* HOW I WORK — apply the same animated accent to all four process cards. */
+.process-step {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.process-step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--card-accent-angle, 0deg),
+    transparent 0deg,
+    var(--teal) 45deg,
+    var(--gold2) 95deg,
+    transparent 150deg,
+    transparent 230deg,
+    var(--gold) 285deg,
+    transparent 330deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .25s ease;
+}
+.process-step::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: -42%;
+  width: 42%;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--gold2) 35%, var(--teal) 75%, transparent);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--gold) 65%, transparent),
+              0 0 18px color-mix(in srgb, var(--teal) 45%, transparent);
+}
+.process-step > * {
+  position: relative;
+  z-index: 1;
+}
+.process-step:hover::before,
+.process-step:focus-visible::before,
+.process-step:focus-within::before {
+  opacity: 1;
+  animation: cardPerimeterSpin 2.4s linear infinite;
+}
+.process-step:hover::after,
+.process-step:focus-visible::after,
+.process-step:focus-within::after {
+  opacity: 1;
+  animation: cardTopSweep 1.55s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-step:hover::before,
+  .process-step:focus-visible::before,
+  .process-step:focus-within::before,
+  .process-step:hover::after,
+  .process-step:focus-visible::after,
+  .process-step:focus-within::after {
+    animation: none;
+  }
+}
+
