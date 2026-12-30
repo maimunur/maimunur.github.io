@@ -23,7 +23,12 @@
  themeOptions.forEach(option=>option.addEventListener('click',()=>{applyTheme(option.dataset.themeChoice);setThemeMenu(false)}));
  document.addEventListener('click',e=>{if(!e.target.closest('.theme-picker'))setThemeMenu(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!themeMenu.hidden){setThemeMenu(false);themeToggle.focus()}});
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(el=>observer.observe(el));
+ // Keep content visible by default; animation is an enhancement, not a requirement.
+ const revealItems=$$('.reveal');
+ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:0.01});
+   revealItems.forEach(el=>observer.observe(el));
+ }else{revealItems.forEach(el=>el.classList.add('visible'));}
  $$('.filter').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');$$('.project-card').forEach(card=>{card.hidden=btn.dataset.filter!=='all'&&card.dataset.category!==btn.dataset.filter})}));
  const projects=[
   {title:'One title. Real impact.',before:'59',after:'2,702',period:'June 2 – July 27, 2026',desc:'A title-focused optimization case study. The supplied YouTube Studio screenshots compare June 2–29 with June 30–July 27, 2026, showing views increasing from 59 to 2,702. The visible evidence also records watch time rising to 92.3 hours and 29 subscribers in the after period.',image:'assets/case-study-01-title-optimization.webp'},

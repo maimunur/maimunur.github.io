@@ -809,3 +809,12 @@ body { transition: background-color 220ms ease, color 220ms ease; }
   }
 }
 
+
+/* Progressive reveal: never hide cards while waiting for JavaScript. */
+.reveal { opacity: 1; transform: none; }
+@media (hover: none) {
+  .service-card:active, .process-step:active, .project-card:active,
+  .custom-service-card:active, .reference-price-card:active, .core-skill-card:active {
+    border-color: var(--gold); filter: brightness(1.08);
+  }
+}
