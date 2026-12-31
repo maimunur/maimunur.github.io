@@ -49,3 +49,11 @@
 @media (prefers-reduced-motion: reduce) {
   .motion-card:hover > .motion-rim { animation: none; }
 }
+
+/* Hovered cards only: brighter, thicker top edge. Popup rim is separate. */
+.motion-card > .motion-rim {
+  padding: 2px;
+  padding-top: 7px;
+  background: linear-gradient(to bottom, rgba(255,255,255,.65), transparent 9px),
+    conic-gradient(from var(--rim-angle), var(--rim-a) 0%, var(--rim-b) 25%, var(--rim-c) 50%, var(--rim-b) 75%, var(--rim-a) 100%);
+}
