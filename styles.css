@@ -818,3 +818,27 @@ body { transition: background-color 220ms ease, color 220ms ease; }
     border-color: var(--gold); filter: brightness(1.08);
   }
 }
+
+
+/* Card interaction compatibility: visible even without CSS @property support. */
+@keyframes portfolioCardGlow {
+  0%,100% { box-shadow: 0 0 0 1px var(--gold), 0 8px 25px rgba(217,180,91,.15); }
+  50% { box-shadow: 0 0 0 2px var(--teal), 0 12px 32px rgba(53,197,177,.25); }
+}
+@keyframes portfolioCardSweep {
+  from { left:-42%; } to { left:100%; }
+}
+:is(.service-card,.process-step,.project-card,.price-card,.custom-service-card,.reference-price-card,.core-skill-card,.review-card,.pricing-gold-panel):is(:hover,:focus-visible,.card-touch) {
+  border-color:var(--gold);
+  outline:1px solid var(--gold);
+  outline-offset:1px;
+  animation:portfolioCardGlow 1.8s ease-in-out infinite;
+}
+:is(.service-card,.process-step,.project-card,.price-card,.custom-service-card,.reference-price-card,.core-skill-card,.review-card,.pricing-gold-panel):is(:hover,:focus-visible,.card-touch)::after {
+  opacity:1;
+  animation:portfolioCardSweep 1.55s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.service-card,.process-step,.project-card,.price-card,.custom-service-card,.reference-price-card,.core-skill-card,.review-card,.pricing-gold-panel):is(:hover,:focus-visible,.card-touch),
+  :is(.service-card,.process-step,.project-card,.price-card,.custom-service-card,.reference-price-card,.core-skill-card,.review-card,.pricing-gold-panel):is(:hover,:focus-visible,.card-touch)::after { animation:none; }
+}

@@ -1,0 +1,28 @@
+/* Full-perimeter theme-aware animated card border. */
+@property --rim-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --rim-a { syntax: '<color>'; inherits: false; initial-value: #d9b45b; }
+@property --rim-b { syntax: '<color>'; inherits: false; initial-value: #f1d58b; }
+@property --rim-c { syntax: '<color>'; inherits: false; initial-value: #35c5b1; }
+.motion-card { position: relative; }
+.motion-card > .motion-rim {
+  position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  z-index:5; padding:2px; box-sizing:border-box; opacity:1;
+  background:conic-gradient(from var(--rim-angle), var(--rim-a) 0%, var(--rim-b) 25%, var(--rim-c) 50%, var(--rim-b) 75%, var(--rim-a) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:full-rim-turn 3s linear infinite, full-rim-colours 9s steps(1,end) infinite;
+}
+.motion-card > .motion-rim::before { content:none; }
+@keyframes full-rim-turn { from { --rim-angle:0deg; } to { --rim-angle:360deg; } }
+/* Each palette stays fixed for one complete rotation. All colours come from the active theme. */
+@keyframes full-rim-colours {
+  0% { --rim-a:var(--gold); --rim-b:var(--gold2); --rim-c:var(--teal); }
+  33.333333% { --rim-a:var(--teal); --rim-b:var(--gold); --rim-c:var(--gold2); }
+  66.666667% { --rim-a:var(--gold2); --rim-b:var(--teal); --rim-c:var(--gold); }
+  100% { --rim-a:var(--gold); --rim-b:var(--gold2); --rim-c:var(--teal); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .motion-card > .motion-rim { animation:none; --rim-a:var(--gold); --rim-b:var(--gold2); --rim-c:var(--teal); }
+}

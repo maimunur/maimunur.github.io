@@ -7,7 +7,7 @@
 <title>Maimunur | YouTube SEO Strategist</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css?v=cardfix1" rel="stylesheet"/>
+<link href="styles.css?v=motion3" rel="stylesheet"/>
 <style>
 .modal{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal .modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(5px)}.modal .modal-panel{position:relative;z-index:1;width:min(100%,650px);max-height:92vh;overflow:auto;background:#0d0d0f;color:#f5f1e8;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px;box-shadow:0 24px 90px rgba(0,0,0,.6)}.modal .modal-close{position:sticky;float:right;top:0;margin:-12px -10px 8px 12px;z-index:2;width:40px;height:40px;border-radius:50%;background:#171719;color:#fff;border:1px solid rgba(255,255,255,.15);font-size:27px;cursor:pointer}.modal .modal-panel h2{clear:both;margin:8px 0 10px}.modal .modal-panel>p{color:#b9b9b9}.modal .modal-note{color:#aaa;line-height:1.55;margin:18px 0}.modal-open{overflow:hidden}
 .package-detail-content{margin:20px 0 22px;display:grid;gap:16px}
@@ -521,6 +521,7 @@
   .home-hero-premium .home-portrait-label{bottom:72px}
 }
 </style>
+<link rel="stylesheet" href="card-motion.css?v=5"/>
 </head>
 <body>
 <div class="topline"></div>
@@ -742,7 +743,7 @@
 <div aria-hidden="true" class="modal process-modal" id="processModal"><div class="modal-backdrop" data-process-close=""></div><div aria-labelledby="processModalTitle" aria-modal="true" class="modal-panel process-modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-process-close="">×</button><span class="kicker" id="processModalKicker">HOW I WORK · STAGE 01</span><h2 id="processModalTitle">Channel Discovery</h2><p id="processModalIntro"></p><div class="process-modal-content"><div><h3>WHAT HAPPENS</h3><ul id="processModalSteps"></ul><h3>BEST FOR</h3><p id="processModalBest"></p></div><div><h3>HOW IT WORKS</h3><p id="processModalHow"></p><h3>WHAT I NEED FROM YOU</h3><p id="processModalInput"></p><h3>WHAT YOU GET</h3><p id="processModalOutput"></p></div></div><div class="process-modal-portfolio" id="processModalPortfolio"></div><div class="process-modal-actions"><a class="btn btn-gold" href="#contact" id="processModalQuote">Get a Quote</a><button class="btn process-next-btn" id="processModalNext" type="button">Next: Keyword Strategy →</button></div></div></div>
 <div aria-hidden="true" class="modal service-modal" id="serviceModal"><div class="modal-backdrop" data-service-close=""></div><div aria-labelledby="serviceModalTitle" aria-modal="true" class="modal-panel service-modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-service-close="">×</button><span class="kicker" id="serviceModalKicker">YOUTUBE SEO SERVICE</span><h2 id="serviceModalTitle">Service details</h2><p id="serviceModalIntro"></p><div class="service-modal-columns"><div class="service-included-column"><h3>WHAT'S INCLUDED</h3><ul id="serviceModalIncluded"></ul></div><div class="service-best-column"><h3>BEST FOR</h3><p id="serviceModalBestFor"></p></div></div><div class="service-proof" id="serviceProof"></div><div class="service-modal-actions"><a class="btn btn-gold" href="#contact" id="serviceModalQuote">Get a Quote</a><button class="btn service-next-btn" id="serviceModalNext" type="button">Next: Video Metadata Optimization →</button></div></div></div>
 <div aria-hidden="true" class="modal service-modal" id="coreExpertiseModal"><div class="modal-backdrop" data-core-close=""></div><div aria-labelledby="coreExpertiseTitle" aria-modal="true" class="modal-panel service-modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-core-close="">×</button><span class="kicker">CORE EXPERTISE · SERVICE DETAILS</span><h2 id="coreExpertiseTitle">Video SEO</h2><p id="coreExpertiseIntro"></p><div class="service-modal-columns"><div class="service-included-column"><h3>WHAT'S INCLUDED</h3><ul id="coreExpertiseIncluded"></ul></div><div class="service-best-column"><h3>BEST FOR</h3><p id="coreExpertiseBestFor"></p></div></div><div class="service-modal-actions"><a class="btn btn-gold" href="#contact" id="coreExpertiseQuote">Get a Quote ↗</a><button class="btn service-next-btn" id="coreExpertiseNext" type="button">Next: Keyword Research →</button></div></div></div>
-<script src="config.js?v=cardfix1"></script><script src="script.js?v=cardfix1"></script>
+<script src="config.js?v=cardfix2"></script><script src="script.js?v=motion3"></script>
 
 <style id="home-card-top-bottom-black-gap">
 /* Add only a small black gap outside the full Home card, without changing its inner layout. */
@@ -801,4 +802,13 @@ body[data-theme="vibrant-violet"]{--portrait-start:#d2c0ff;--portrait-mid:#9871f
 }
 </style>
 
+<script>
+(function(){
+ const selector='.service-card,.process-step,.project-card,.custom-service-card,.reference-price-card,.core-skill-card,.review-card,.pricing-gold-panel';
+ document.querySelectorAll(selector).forEach(function(card){
+  card.classList.add('motion-card');
+  const rim=document.createElement('span');rim.className='motion-rim';rim.setAttribute('aria-hidden','true');card.appendChild(rim);
+ });
+})();
+</script>
 </body></html>

@@ -346,3 +346,20 @@
    }finally{button.disabled=false;button.innerHTML=original;}
  });
 })();
+
+
+// Touch feedback for cards on devices without hover.
+(() => {
+  const selector = '.service-card,.process-step,.project-card,.price-card,.custom-service-card,.reference-price-card,.core-skill-card,.review-card,.pricing-gold-panel';
+  let active, timer;
+  document.addEventListener('pointerdown', e => {
+    if(e.pointerType !== 'touch') return;
+    const card = e.target.closest(selector);
+    if(!card) return;
+    if(active) active.classList.remove('card-touch');
+    clearTimeout(timer);
+    active = card;
+    card.classList.add('card-touch');
+    timer = setTimeout(() => { card.classList.remove('card-touch'); if(active === card) active = null; }, 700);
+  }, {passive:true});
+})();
