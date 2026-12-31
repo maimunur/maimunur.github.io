@@ -1,0 +1,27 @@
+/* Card border effect for touch devices. Desktop hover is unchanged. */
+@media (hover: none), (pointer: coarse) {
+  /* Turn off the older overlapping hover effects that glitch on tap. */
+  :is(.service-card,.process-step,.project-card,.price-card,.custom-service-card,.reference-price-card,.core-skill-card,.review-card,.pricing-gold-panel)::before,
+  :is(.service-card,.process-step,.project-card,.price-card,.custom-service-card,.reference-price-card,.core-skill-card,.review-card,.pricing-gold-panel)::after {
+    content: none !important;
+  }
+  .motion-card:is(:hover,:focus,:focus-visible,:focus-within,:active,.card-touch) {
+    animation: none !important; outline: 0 !important; transform: none !important;
+  }
+  .motion-card > .motion-rim {
+    position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important;
+    margin: 0 !important; display: block !important; padding: 2px !important; z-index: 5 !important;
+    visibility: visible !important; opacity: .28 !important; animation: none !important;
+    background: conic-gradient(from var(--rim-angle), var(--gold), var(--gold2), var(--teal), var(--gold2), var(--gold)) !important;
+    transition: opacity .35s ease;
+  }
+  .motion-card.rim-live > .motion-rim {
+    opacity: 1 !important;
+    animation: full-rim-turn 3s linear infinite !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-card.rim-live > .motion-rim { animation: none !important; }
+}
+/* Keep skill labels clear of the bottom border. */
+@media (max-width: 680px) { .core-skill-card { padding-bottom: 14px !important; } }

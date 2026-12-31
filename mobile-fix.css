@@ -36,3 +36,9 @@
   .hero-art { height: 315px; }
   .hero-actions { gap: 8px; }
 }
+
+/* "Explore process" hint was picking up the large step-number style. */
+.process-step > span.process-open-hint { font: 700 9px/1.4 "DM Sans", sans-serif; color: var(--gold); letter-spacing: 1.5px; }
+/* Decorative orbit rings must not widen the page on small phones. */
+@media (max-width: 380px) { .home-visual, .about-visual, .hero-art, section:has(.about-photo-orbit) { overflow-x: clip; } }
+@media (max-width: 380px) { *:has(> .home-visual-orbit), *:has(> .about-photo-orbit) { overflow: hidden; } }

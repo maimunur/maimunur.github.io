@@ -7,8 +7,8 @@ A responsive personal portfolio website with a premium dark, gold and teal visua
 - Dark/light theme toggle
 - Six clickable YouTube SEO service cards with detailed scope, process and relevant case-study proof
 - Packages & Pricing section with custom-quote cards and contact-form preselection
-- Process, skills, case studies, testimonials placeholder, FAQ and contact sections
-- Four real, supplied YouTube Studio case studies with screenshot evidence; filterable project grid
+- Process, skills, case studies, testimonials, FAQ and contact sections
+- Six supplied YouTube Studio case studies with screenshot evidence; filterable project grid
 - Animated circular hero portrait frame, orbit rings, floating badges and WhatsApp pulse
 - Scroll reveal, ticker motion, animated skill rings and package detail popups
 - Netlify Forms support on Netlify
@@ -22,7 +22,7 @@ Edit `config.js` and add confirmed contact details:
 - `linkedin`: full LinkedIn profile URL
 - `instagram`: optional full URL
 
-Add your approved professional photo as `assets/profile.jpg` (square image recommended; the circular portrait frame and orbit animations are already configured) and add original analytics screenshots and client testimonials only when you have permission. The pricing cards currently use “Custom quote” rather than invented fixed rates. Confirm your actual fees before publishing any numeric prices. The current case-study numbers are historical figures; attach source screenshots, dates and exact scope before presenting them as fully verified public case studies. Skill rings are illustrative, not certified scores.
+Profile photo: `assets/profile.webp`. Keep written permission for every client name, photo and review shown on the site, and keep the original YouTube Studio screenshots for each case study.
 
 ## Deploy to Netlify
 1. Sign in to Netlify and choose **Add new site → Deploy manually**.
@@ -36,12 +36,6 @@ Add your approved professional photo as `assets/profile.jpg` (square image recom
 4. Set your email in `config.js`; GitHub Pages does not process Netlify Forms. The contact form uses an email-app fallback there.
 
 This is a static website and requires no build step.
-
-
-## Profile photo
-Place your own portrait image at `assets/profile.jpg` (create the `assets` folder if it is not present).
-The Home and About sections both use this same image. If it is missing, the page displays the built-in `M.` fallback instead of leaving a broken image.
-
 
 
 ## Footer social profiles
