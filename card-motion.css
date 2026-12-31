@@ -26,3 +26,26 @@
 @media (prefers-reduced-motion:reduce) {
   .motion-card > .motion-rim { animation:none; --rim-a:var(--gold); --rim-b:var(--gold2); --rim-c:var(--teal); }
 }
+
+/* Card rims: emphasize only the top edge; popup animation is unchanged. */
+.motion-card > .motion-rim {
+  padding: 2px;
+  padding-top: 5px;
+}
+
+/* Only the card under the pointer runs its border animation. */
+.motion-card > .motion-rim {
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .motion-card:hover > .motion-rim {
+    opacity: 1;
+    visibility: visible;
+    animation: full-rim-turn 3s linear infinite, full-rim-colours 9s steps(1,end) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-card:hover > .motion-rim { animation: none; }
+}

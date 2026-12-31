@@ -521,7 +521,8 @@
   .home-hero-premium .home-portrait-label{bottom:72px}
 }
 </style>
-<link rel="stylesheet" href="card-motion.css?v=5"/>
+<link rel="stylesheet" href="card-motion.css?v=6"/>
+<link rel="stylesheet" href="popup-motion.css?v=1"/>
 </head>
 <body>
 <div class="topline"></div>
@@ -808,6 +809,18 @@ body[data-theme="vibrant-violet"]{--portrait-start:#d2c0ff;--portrait-mid:#9871f
  document.querySelectorAll(selector).forEach(function(card){
   card.classList.add('motion-card');
   const rim=document.createElement('span');rim.className='motion-rim';rim.setAttribute('aria-hidden','true');card.appendChild(rim);
+ });
+})();
+</script>
+<script>
+// Wrap each detail panel, not its backdrop, so the border does not scroll.
+(function(){
+ document.querySelectorAll('.modal > .modal-panel').forEach(function(panel){
+   var shell=document.createElement('div');
+   shell.className='popup-motion-shell';
+   if(panel.classList.contains('service-modal-panel') || panel.classList.contains('process-modal-panel')) shell.classList.add('popup-motion-wide');
+   panel.parentNode.insertBefore(shell,panel);
+   shell.appendChild(panel);
  });
 })();
 </script>

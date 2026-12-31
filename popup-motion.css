@@ -1,0 +1,38 @@
+/* Animated perimeter for all card detail dialogs. The rim stays outside the
+   scrolling panel, so it remains visible while the content scrolls. */
+@property --popup-rim-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.popup-motion-shell {
+  position:relative; z-index:1; width:min(100%,650px); min-width:0;
+  border-radius:20px; isolation:isolate;
+}
+.popup-motion-shell.popup-motion-wide { width:min(100%,760px); }
+.modal .popup-motion-shell > .modal-panel {
+  width:100%; border-radius:inherit; border:1px solid transparent;
+}
+.popup-motion-shell::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; z-index:4;
+  pointer-events:none; box-sizing:border-box; padding:3px;
+  background:conic-gradient(from var(--popup-rim-angle),
+    var(--gold) 0%, var(--gold2) 25%, var(--teal) 50%, var(--gold2) 75%, var(--gold) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:popup-rim-turn 3s linear infinite, popup-rim-palette 9s steps(1,end) infinite;
+}
+@property --popup-rim-a { syntax:'<color>'; inherits:false; initial-value:#d9b45b; }
+@property --popup-rim-b { syntax:'<color>'; inherits:false; initial-value:#f1d58b; }
+@property --popup-rim-c { syntax:'<color>'; inherits:false; initial-value:#35c5b1; }
+.popup-motion-shell::after {
+  background:conic-gradient(from var(--popup-rim-angle),var(--popup-rim-a) 0%,var(--popup-rim-b) 25%,var(--popup-rim-c) 50%,var(--popup-rim-b) 75%,var(--popup-rim-a) 100%);
+}
+@keyframes popup-rim-turn { from {--popup-rim-angle:0deg} to {--popup-rim-angle:360deg} }
+@keyframes popup-rim-palette {
+  0% {--popup-rim-a:var(--gold);--popup-rim-b:var(--gold2);--popup-rim-c:var(--teal)}
+  33.333333% {--popup-rim-a:var(--teal);--popup-rim-b:var(--gold);--popup-rim-c:var(--gold2)}
+  66.666667% {--popup-rim-a:var(--gold2);--popup-rim-b:var(--teal);--popup-rim-c:var(--gold)}
+  100% {--popup-rim-a:var(--gold);--popup-rim-b:var(--gold2);--popup-rim-c:var(--teal)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .popup-motion-shell::after {animation:none;--popup-rim-a:var(--gold);--popup-rim-b:var(--gold2);--popup-rim-c:var(--teal)}
+}
