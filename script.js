@@ -314,8 +314,6 @@
  const whatsapp=(config.whatsapp||'').replace(/\D/g,'');
  const form=$('#contactForm');
  if(email){
-   form.action=`https://formsubmit.co/${encodeURIComponent(email)}`;
-   form.method='POST';
    $$('[data-contact-email]').forEach(a=>{a.href=`mailto:${email}`;a.textContent=email;});
  }
  $$('[data-contact-whatsapp]').forEach(a=>{
@@ -331,68 +329,23 @@
  });
  const wa=$('#whatsappLink');
  if(wa){if(whatsapp){wa.href=`https://wa.me/${whatsapp}`;wa.target='_blank';wa.rel='noopener noreferrer';wa.title='Chat on WhatsApp';}else{wa.href='#contact';wa.title='Add your WhatsApp number in config.js';}}
- // ---- Contact form sending (AJAX with visible status + guaranteed fallback) ----
- // Order: Web3Forms (if config.web3formsKey is set) -> FormSubmit AJAX -> mailto fallback.
+ // Send the inquiry through Web3Forms and show the result on the page.
  if (form) {
-   const status = $('#formStatus');
-   const btn = form.querySelector('.submit-btn');
-   const btnLabel = btn ? btn.innerHTML : '';
-   const defaultStatus = status ? status.innerHTML : '';
-   const setStatus = (msg, type) => {
-     if (!status) return;
-     status.textContent = msg;
-     status.style.color = type === 'ok' ? '#7be0a4' : type === 'err' ? '#ff9a8a' : '';
-   };
-   const mailtoFallback = (data) => {
-     const body = `Name: ${data.name}\nEmail: ${data.email}\nService: ${data.service}\n\n${data.message}`;
-     window.location.href = `mailto:${email}?subject=${encodeURIComponent('New project inquiry')}&body=${encodeURIComponent(body)}`;
-   };
-   form.addEventListener('submit', async (e) => {
+   const status = $('#formStatus'), button = form.querySelector('.submit-btn');
+   form.addEventListener('submit', async e => {
      e.preventDefault();
-     if (!form.reportValidity()) return;
-     const fd = new FormData(form);
-     if (fd.get('_honey')) return; // bot
-     const data = {
-       name: (fd.get('name') || '').toString().trim(),
-       email: (fd.get('email') || '').toString().trim(),
-       service: (fd.get('service') || '').toString(),
-       message: (fd.get('message') || '').toString().trim()
-     };
-     if (btn) { btn.disabled = true; btn.innerHTML = 'Sending… <span>↗</span>'; }
-     setStatus('Sending your inquiry…');
+     button.disabled = true;
+     status.textContent = 'Sending...';
      try {
-       let res, json = {};
-       if (config.web3formsKey) {
-         res = await fetch('https://api.web3forms.com/submit', {
-           method: 'POST',
-           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-           body: JSON.stringify({ access_key: config.web3formsKey, subject: 'New project inquiry from ' + location.hostname,
-             from_name: data.name, name: data.name, email: data.email, service: data.service, message: data.message })
-         });
-         json = await res.json().catch(() => ({}));
-         if (!res.ok || json.success === false) throw new Error(json.message || 'Web3Forms error');
-       } else {
-         if (!email) throw new Error('No email configured');
-         res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
-           method: 'POST',
-           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-           body: JSON.stringify({ name: data.name, email: data.email, service: data.service, message: data.message,
-             _subject: 'New project inquiry from ' + location.hostname, _template: 'table', _captcha: 'false', _replyto: data.email })
-         });
-         json = await res.json().catch(() => ({}));
-         // FormSubmit answers success:"true" (string) or an error message (e.g. not yet activated).
-         if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'FormSubmit error');
-       }
+       const res = await fetch(form.action, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
+       const data = await res.json();
+       if (!data.success) throw new Error(data.message || 'Request failed');
        form.reset();
-       setStatus('Thank you! Your inquiry was sent. I will reply to your email soon.', 'ok');
+       status.textContent = 'Thank you! Your inquiry has been sent.';
      } catch (err) {
-       console.error('Contact form failed:', err);
-       const reason = (err && err.message) ? err.message : 'Network error';
-       const hint = /activat/i.test(reason) ? ' (Form needs activation: open the FormSubmit email in Gmail inbox/spam and click Activate.)' : (location.protocol === 'file:' ? ' (Open the site from its https:// link, not from a file.)' : '');
-       setStatus('Could not send automatically: ' + reason + hint + ' Opening your email app so the message is not lost.', 'err');
-       if (email) setTimeout(() => mailtoFallback(data), 900);
+       status.textContent = 'Not sent (' + err.message + '). Please email ' + email + ' or message on WhatsApp.';
      } finally {
-       if (btn) { btn.disabled = false; btn.innerHTML = btnLabel; }
+       button.disabled = false;
      }
    });
  }
