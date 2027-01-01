@@ -387,7 +387,9 @@
        setStatus('Thank you! Your inquiry was sent. I will reply to your email soon.', 'ok');
      } catch (err) {
        console.error('Contact form failed:', err);
-       setStatus('Could not send automatically. Opening your email app so the message is not lost — or message me on WhatsApp.', 'err');
+       const reason = (err && err.message) ? err.message : 'Network error';
+       const hint = /activat/i.test(reason) ? ' (Form needs activation: open the FormSubmit email in Gmail inbox/spam and click Activate.)' : (location.protocol === 'file:' ? ' (Open the site from its https:// link, not from a file.)' : '');
+       setStatus('Could not send automatically: ' + reason + hint + ' Opening your email app so the message is not lost.', 'err');
        if (email) setTimeout(() => mailtoFallback(data), 900);
      } finally {
        if (btn) { btn.disabled = false; btn.innerHTML = btnLabel; }
