@@ -842,3 +842,9 @@ body { transition: background-color 220ms ease, color 220ms ease; }
   :is(.service-card,.process-step,.project-card,.price-card,.custom-service-card,.reference-price-card,.core-skill-card,.review-card,.pricing-gold-panel):is(:hover,:focus-visible,.card-touch),
   :is(.service-card,.process-step,.project-card,.price-card,.custom-service-card,.reference-price-card,.core-skill-card,.review-card,.pricing-gold-panel):is(:hover,:focus-visible,.card-touch)::after { animation:none; }
 }
+
+
+/* CORE EXPERTISE: move the tools marquee 99px lower. Target the strip inside the skills section, not the separate top-of-page ticker. */
+.skills-section > .skills-tools{
+  margin-top:133px!important; /* original 34px + requested 99px */
+}

@@ -11,3 +11,5 @@ GITHUB PAGES UPLOAD
 Required root files: index.html, styles.css, script.js, config.js, assets/
 The header and footer logos both load from assets/maimunur-growth-logo.webp.
 The theme picker markup is in index.html, styles are in styles.css, and its behavior is in script.js.
+
+Homepage portrait asset: keep assets/hero-maimunur.webp in the assets folder when deploying.

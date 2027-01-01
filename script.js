@@ -45,6 +45,16 @@
  $('#modalNext')?.addEventListener('click',()=>openProject(activeProjectIndex+1));
  const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''};$$('[data-close]').forEach(el=>el.addEventListener('click',closeModal));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closePackage();closeCustomService();closeService();closeProcess()}});$('#modalCta').addEventListener('click',closeModal);
 
+
+ // Central YouTube SEO logo opens the complete optimization overview.
+ const youtubeCoreModal=$('#youtubeSeoCoreModal');
+ const openYoutubeCore=()=>{if(!youtubeCoreModal)return;youtubeCoreModal.classList.add('open');youtubeCoreModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';youtubeCoreModal.querySelector('.service-modal-panel')?.scrollTo(0,0);};
+ const closeYoutubeCore=()=>{youtubeCoreModal?.classList.remove('open');youtubeCoreModal?.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+ $('#youtubeSeoCoreOpen')?.addEventListener('click',openYoutubeCore);
+ $$('[data-youtube-core-close]').forEach(el=>el.addEventListener('click',closeYoutubeCore));
+ $('#youtubeSeoCoreQuote')?.addEventListener('click',closeYoutubeCore);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeYoutubeCore();});
+
  // Service detail modals — each card opens a focused scope, process and relevant proof.
  const serviceDetails=[
   {title:'Search Intent & Keyword Research',intro:'Build a research-led keyword direction around what your target viewers are actively searching for. The goal is relevance and discoverability—not keyword volume in isolation.',included:['Niche and audience search-intent research','Primary, secondary and long-tail keyword discovery','Keyword relevance and competition review','Topic clustering and video-to-keyword mapping','Search opportunity prioritization','Actionable keyword recommendations'],best:'Creators and brands planning new videos, entering a competitive niche, or trying to attract a more relevant audience through YouTube Search.',process:'I clarify the channel and audience, research real search behaviour, assess competing results, then deliver a prioritized keyword and topic map.',proof:5},
@@ -55,7 +65,7 @@
   {title:'SEO & Content Marketing',intro:'Connect keyword research with a practical content plan that supports consistent organic discovery over time.',included:['Audience and topic opportunity research','Content gap identification','Search-led video topic planning','Keyword-to-content mapping','Publishing priority recommendations','Performance review and next-step insights'],best:'Creators and brands looking for a repeatable content direction rather than isolated video-by-video optimization.',process:'I combine audience intent, competitor research and channel priorities to shape a content roadmap, then use available performance data to refine it.',proof:1}
  ];
 
- // Core Expertise: nine focused service details with an in-place Next flow.
+ // Core Expertise: six focused service details with an in-place Next flow.
  const coreExpertiseDetails=[
   {title:'Video SEO',intro:'Improve how each video is positioned for relevant discovery by aligning its topic, metadata and presentation with the audience it is meant to reach.',included:['Video topic and audience review','Search-focused title recommendations','Description and metadata optimization','Relevant keyword alignment','Competitor positioning review','Actionable video-level SEO recommendations'],best:'Creators and businesses who want existing or upcoming videos to reach a more relevant audience through YouTube Search.'},
   {title:'Keyword Research',intro:'Find search terms and topic opportunities based on real audience intent, relevance and the competitive landscape—not search volume alone.',included:['Primary and secondary keyword discovery','Long-tail search phrase research','Search-intent analysis','Keyword difficulty and relevance review','Competitor keyword and topic research','Prioritized keyword map'],best:'Channels planning new videos, targeting a niche or improving the relevance of their existing content.'},
@@ -63,9 +73,6 @@
   {title:'Search Intent',intro:'Understand what viewers actually want when they search, then match video topics and messaging to that intent.',included:['Audience query analysis','Informational, comparison and action intent mapping','Search-result review','Topic-to-intent matching','Content gap identification','Intent-led content recommendations'],best:'Creators and brands who attract the wrong viewers or struggle to choose topics that match audience needs.'},
   {title:'Channel Positioning',intro:'Clarify what a channel is about, who it serves and why its content matters, creating a more coherent channel-wide identity.',included:['Niche and audience positioning review','Channel description and keyword alignment','Content theme assessment','Playlist and topic structure recommendations','Competitor positioning review','Channel SEO action plan'],best:'New or growing channels and established creators preparing to sharpen their niche or brand direction.'},
   {title:'Performance Analysis',intro:'Use available YouTube analytics to understand what is working, where discovery is coming from and which improvements deserve priority.',included:['YouTube Studio performance review','Views and traffic-source analysis','Search-term and audience observations','Video-level performance comparison','Optimization opportunity identification','Practical next-step recommendations'],best:'Creators who want to make informed decisions from channel data instead of relying on guesswork.'},
-  {title:'Digital Marketing',intro:'Connect channel visibility with broader digital marketing goals through a focused, audience-aware strategy.',included:['Digital presence and goal review','Audience and competitor research','Channel and content opportunity mapping','Platform and campaign direction','Priority recommendations','Practical action roadmap'],best:'Businesses and creators looking to connect content visibility with wider brand and growth objectives.'},
-  {title:'Social Media Strategy',intro:'Create a coordinated social media direction that supports brand consistency, useful content and meaningful audience engagement.',included:['Platform and audience review','Content pillar recommendations','Content calendar direction','Platform-specific messaging guidance','Engagement and distribution ideas','Performance review recommendations'],best:'Creators and businesses who want a more consistent and purposeful social media presence.'},
-  {title:'Content Marketing',intro:'Plan useful, audience-led content around relevant topics and search demand to build long-term discoverability and trust.',included:['Audience and topic research','Content gap analysis','Search-led content ideas','Keyword-to-content mapping','Content calendar priorities','Performance-informed refinement'],best:'Brands and creators who want a repeatable content plan instead of publishing without a clear direction.'}
  ];
  const coreModal=$('#coreExpertiseModal'); let activeCoreExpertiseIndex=0;
  const openCoreExpertise=(index)=>{
@@ -91,6 +98,7 @@
   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
  });
  $('#coreExpertiseNext')?.addEventListener('click',()=>openCoreExpertise(activeCoreExpertiseIndex+1));
+ $('#youtubeSeoCoreNext')?.addEventListener('click',()=>{closeYoutubeCore();openCoreExpertise(0);});
  $$('[data-core-close]').forEach(el=>el.addEventListener('click',closeCoreExpertise));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCoreExpertise();});
 

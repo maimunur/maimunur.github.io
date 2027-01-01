@@ -139,7 +139,7 @@
 @keyframes portrait-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
 @keyframes about-photo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes portrait-glow-pulse{0%,100%{opacity:.2;transform:scale(.96)}50%{opacity:.38;transform:scale(1.08)}}
-@keyframes float-card-top{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes float-card-top{0%,100%{transform:translateY(0)}50%{transform:translateY(-39px)}}
 @keyframes float-card-bottom{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
 @media(max-width:760px){.about-visual{min-height:340px}.about-photo-wrap{width:235px}.about-photo-orbit{width:300px}.about-orbit-two{width:250px}}
 @media(max-width:430px){.about-visual{min-height:305px}.about-photo-wrap{width:210px}.about-photo-orbit{width:270px}.about-orbit-two{width:225px}}
@@ -529,6 +529,267 @@
 <link rel="stylesheet" href="popup-motion.css?v=1"/>
 <link rel="stylesheet" href="mobile-fix.css?v=2">
 <link rel="stylesheet" href="mobile-border.css?v=1"/>
+<link rel="stylesheet" href="premium-upgrade.css?v=1"/>
+<link href="reference-redesign.css?v=1" rel="stylesheet"/>
+
+<style id="maimunur-transparent-home-portrait">
+/* Original transparent portrait: clean, oversized cutout inspired by the reference hero. */
+.home-hero-premium .home-hero-visual{
+  position:relative!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;
+  min-height:clamp(500px,43vw,570px)!important;overflow:visible!important;isolation:isolate!important;
+}
+.home-hero-premium .home-visual-orbit,
+.home-hero-premium .home-portrait-glow,
+.home-hero-premium .home-portrait-label{display:none!important}
+.home-hero-premium .home-portrait-ring{
+  position:static!important;z-index:1!important;display:block!important;width:auto!important;height:100%!important;
+  max-width:none!important;aspect-ratio:auto!important;padding:0!important;margin:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.home-hero-premium .home-portrait-ring .home-hero-cutout{
+  position:absolute!important;left:50%!important;bottom:0!important;display:block!important;
+  width:auto!important;height:calc(100% + 12px)!important;max-width:none!important;max-height:none!important;
+  aspect-ratio:auto!important;object-fit:contain!important;object-position:center bottom!important;
+  transform:translateX(-50%) scale(1.07)!important;transform-origin:center bottom!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.home-hero-premium .home-portrait-fallback{display:none!important}
+.home-hero-premium .home-float-card{display:none!important}
+@media(max-width:760px){
+  .home-hero-premium .home-hero-visual{min-height:390px!important;height:390px!important;margin-top:8px!important;padding:0!important}
+  .home-hero-premium .home-portrait-ring .home-hero-cutout{height:100%!important;transform:translateX(-50%) scale(1.02)!important}
+}
+@media(max-width:430px){
+  .home-hero-premium .home-hero-visual{min-height:350px!important;height:350px!important}
+}
+</style>
+
+
+<style id="sitewide-theme-text-coverage">
+/* Site-wide theme coverage: the Home hero keeps its original artwork/background. */
+body[data-theme] { color:var(--text); }
+body[data-theme] :is(.header,.ticker,.stats,.services,.process-section,.work-section,.pricing-section,.about-section,.skills-section,.reviews-section,.faq-section,.contact-section,.footer,.modal-panel) {
+  color:var(--text);
+  transition:background-color .35s ease,color .3s ease,border-color .35s ease;
+}
+body[data-theme] :is(.header,.ticker,.process-section,.contact-section,.modal-panel) { background-color:var(--panel); }
+body[data-theme] :is(.service-card,.process-step,.project-card,.about-visual,.skill-card,.review-card,.faq-list details,.contact-form,.reference-price-card,.custom-service-grid>a,.service-best-column,.service-proof,.process-modal-next) {
+  background-color:var(--panel);
+  color:var(--text);
+  border-color:var(--line);
+}
+body[data-theme] :is(h1,h2,h3,h4,.section-head h2,.about-copy h2,.contact-copy h2,.project-info h3,.service-card h3,.process-step h3,.review-card h3,.faq-list summary,.footer,.contact-form label) { color:var(--text); }
+body[data-theme] :is(p,small,.lead,.intro,.hero-proof,.section-head>p,.service-card p,.service-card li,.process-step p,.project-info p,.disclaimer,.about-copy p,.review-card p,.faq-list details p,.contact-copy p,.footer p,.footer>small,.nav,.stat span,.stat-note,.pricing-budget-line,.pricing-disclaimer) { color:var(--muted); }
+body[data-theme] :is(h1 em,h2 em,.kicker,.eyebrow,.brand small,.brand-mark,.nav a:hover,.footer-links a:hover,.nav-cta,.stat strong,.service-icon,.service-no,.process-step>span,.step-icon,.project-arrow,.project-info .kicker,.about-caption small,.principles>div>b,.text-link,.text-link span,.contact-points i,.service-open-hint,.process-open-hint,.service-modal-columns h3,.service-modal-columns li:before,.service-proof strong,.service-proof a,.process-modal-content h3,.process-modal-content li:before,.process-modal-next strong,.reference-price,.scope-bars strong,.pricing-pill,.reference-price-sub,.reference-price-card>p,.custom-service-grid b,.custom-service-grid small,.reference-discuss-btn) { color:var(--gold); }
+body[data-theme] :is(.btn-outline,.filter,.filter-row .filter,.process-next-btn,.service-next-btn,.case-study-modal-actions #modalNext) { color:var(--text); border-color:var(--line); }
+body[data-theme] :is(.btn-outline:hover,.filter:hover,.filter.active,.process-view-case-study:hover,.service-next-btn:hover,.service-next-btn:focus-visible) { background:var(--gold); border-color:var(--gold); color:var(--bg); }
+body[data-theme] :is(.btn-gold,.reference-badge,.pricing-panel-btn,.reference-discuss-btn) { background:linear-gradient(120deg,var(--gold2),var(--gold)); color:var(--bg); border-color:var(--gold); }
+body[data-theme] :is(.topline,.ticker,.stat,.service-card,.process-step,.project-card,.about-visual,.skills-grid>*,.review-card,.faq-list details,.contact-form,.footer,.pricing-reference,.reference-price-card,.custom-service-grid>a) { border-color:var(--line); }
+body[data-theme] :is(.service-card.featured,.process-step:hover,.process-step:focus-visible) { background:linear-gradient(145deg,color-mix(in srgb,var(--gold) 12%,var(--panel)),var(--panel) 72%); }
+body[data-theme] :is(.project-visual,.visual-two,.visual-three,.visual-four) { background:linear-gradient(145deg,var(--panel2),var(--panel)); }
+body[data-theme] :is(.about-visual,.about-photo-wrap) { border-color:var(--line); }
+body[data-theme] :is(.contact-form input,.contact-form textarea,.contact-form select) { background:var(--panel2); color:var(--text); border-color:var(--line); }
+body[data-theme] :is(.contact-form input::placeholder,.contact-form textarea::placeholder) { color:var(--muted); }
+body[data-theme] .home-hero-premium { color:var(--text); }
+/* Keep .home-hero-frame background, grid and glow untouched; only its typography/controls adapt. */
+body[data-theme] .home-hero-premium :is(.home-mini-brand,.home-hero-copy h1,.home-portrait-label b,.home-float-card b) { color:var(--text); }
+body[data-theme] .home-hero-premium :is(.home-mini-brand small,.home-availability,.home-intro,.home-lead,.home-trust-line,.home-hero-bottom>div,.home-float-card small) { color:var(--muted); }
+body[data-theme] .home-hero-premium :is(.home-overline,.home-hero-copy h1 em,.home-hero-rule small,.home-hero-bottom>a,.home-trust-line>span,.home-trust-line i,.home-portrait-label small,.home-float-card>span) { color:var(--gold2); }
+body[data-theme] .home-hero-premium .home-hero-copy h1 em { text-shadow:none; }
+body[data-theme] .home-hero-premium .home-btn-primary { background:linear-gradient(135deg,var(--gold2),var(--gold)); color:var(--bg); box-shadow:0 8px 24px color-mix(in srgb,var(--gold) 20%,transparent); }
+body[data-theme] .home-hero-premium .home-btn-secondary { color:var(--text); border-color:var(--line); }
+body[data-theme] .home-hero-premium :is(.home-hero-topline,.home-hero-bottom) { border-color:var(--line); }
+body[data-theme] :is(.theme-menu,.theme-option) { color:var(--text); }
+body[data-theme] :is(.service-modal-columns p,.service-modal-columns li,.process-modal-content li,.process-modal-content p) { color:var(--text); }
+body[data-theme] .modal-panel { background:var(--panel); border-color:var(--gold); color:var(--text); }
+body[data-theme] .modal-panel :is(p,span,small) { color:var(--muted); }
+body[data-theme] .modal-panel :is(h2,h3,strong) { color:var(--text); }
+body[data-theme] .modal-close { color:var(--gold); }
+</style>
+
+<style id="home-hero-borderless-integration">
+/* Let the Home hero read as one continuous section rather than a card. */
+.home-hero-premium .home-hero-frame{
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+</style>
+
+<style id="core-expertise-clean-orbit">
+/* Core Expertise: remove service tiles and retain only glowing circles + labels. */
+.skills-section .expertise-orbit{
+  width:min(100%,720px);
+  height:520px;
+  margin:10px auto 42px;
+}
+.skills-section .expertise-orbit-ring-one{
+  width:430px;
+  border-color:rgba(48,211,190,.48);
+  box-shadow:0 0 24px rgba(35,207,190,.12), inset 0 0 20px rgba(35,207,190,.04);
+}
+.skills-section .expertise-orbit-ring-two{
+  width:300px;
+  border-color:rgba(217,180,91,.48);
+}
+.skills-section .expertise-orbit-center{
+  width:166px;height:166px;
+  border:2px solid #d9b45b;
+  background:radial-gradient(circle at 35% 25%,#202b2b,#0b1112 75%);
+  box-shadow:0 0 0 9px rgba(217,180,91,.07),0 0 38px rgba(35,207,190,.16);
+}
+.skills-section .expertise-orbit-center img{
+  display:block;width:112px;height:112px;object-fit:contain;
+}
+.skills-section .orbit-service{
+  width:142px;min-width:0;min-height:0;
+  padding:0;
+  gap:10px;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none;
+  transform:none;
+  transition:filter .22s ease;
+}
+.skills-section .orbit-service:hover,
+.skills-section .orbit-service:focus-visible{
+  transform:none;
+  border:0!important;
+  box-shadow:none!important;
+  filter:brightness(1.18) drop-shadow(0 0 12px rgba(48,211,190,.28));
+}
+.skills-section .orbit-service .video-ring{
+  width:88px;height:88px;
+  margin:0;
+  border:0;
+  box-shadow:0 0 17px rgba(217,180,91,.22),0 0 28px rgba(48,211,190,.13),inset 0 0 8px #ffffff22;
+  background:conic-gradient(from -90deg,#f1d58b 0%,#d9b45b 35%,#35c5b1 72%,#f1d58b 100%);
+  animation:none;
+}
+.skills-section .orbit-service .video-ring:before{
+  inset:7px;
+  background:radial-gradient(circle at 35% 25%,#1b2929,#0b1112 76%);
+}
+.skills-section .orbit-service .video-ring .skill-icon{
+  width:36px;height:36px;
+  border-radius:11px;
+  font-size:20px;
+  animation:none;
+  background:linear-gradient(135deg,#e94b9b,#8c42ef 58%,#397dff);
+}
+.skills-section .orbit-service>b{
+  min-height:0;max-width:142px;
+  color:var(--text);
+  font-size:13px;
+  line-height:1.35;
+  font-weight:700;
+  text-align:center;
+}
+.skills-section .orbit-service-1{left:50%;top:0;transform:translateX(-50%)}
+.skills-section .orbit-service-2{right:0;top:23%}
+.skills-section .orbit-service-3{right:0;bottom:8%}
+.skills-section .orbit-service-4{left:50%;bottom:0;transform:translateX(-50%)}
+.skills-section .orbit-service-5{left:0;bottom:8%}
+.skills-section .orbit-service-6{left:0;top:23%}
+@media(max-width:760px){
+  .skills-section .expertise-orbit{width:min(100%,470px);height:470px;margin:6px auto 34px}
+  .skills-section .expertise-orbit-ring-one{width:min(78vw,350px)}
+  .skills-section .expertise-orbit-ring-two{width:min(55vw,245px)}
+  .skills-section .expertise-orbit-center{width:132px;height:132px}
+  .skills-section .expertise-orbit-center img{width:88px;height:88px}
+  .skills-section .orbit-service{width:112px;gap:7px}
+  .skills-section .orbit-service .video-ring{width:70px;height:70px}
+  .skills-section .orbit-service .video-ring:before{inset:6px}
+  .skills-section .orbit-service .video-ring .skill-icon{width:30px;height:30px;font-size:17px}
+  .skills-section .orbit-service>b{font-size:11px;max-width:112px}
+  .skills-section .orbit-service-2{right:0;top:23%}
+  .skills-section .orbit-service-3{right:0;bottom:8%}
+  .skills-section .orbit-service-5{left:0;bottom:8%}
+  .skills-section .orbit-service-6{left:0;top:23%}
+}
+@media(max-width:390px){
+  .skills-section .expertise-orbit{height:430px}
+  .skills-section .expertise-orbit-center{width:116px;height:116px}
+  .skills-section .expertise-orbit-center img{width:78px;height:78px}
+  .skills-section .orbit-service{width:100px}
+  .skills-section .orbit-service .video-ring{width:62px;height:62px}
+  .skills-section .orbit-service>b{font-size:10px;max-width:100px}
+}
+@media(prefers-reduced-motion:reduce){
+  .skills-section .orbit-service,.skills-section .orbit-service .video-ring{animation:none!important;transition:none!important}
+}
+</style>
+
+
+<style id="core-expertise-icons-only-float">
+/* Only the six icons move; the circular rings remain completely still. */
+.skills-section .orbit-services-rotator .orbit-service .video-ring{
+  animation:none!important;
+  transform:none!important;
+}
+.skills-section .orbit-services-rotator .orbit-service .video-ring .skill-icon{
+  display:grid!important;
+  place-items:center!important;
+  position:relative!important;
+  animation:coreExpertiseIconOnlyFloat 2.2s ease-in-out infinite!important;
+  will-change:transform;
+}
+.skills-section .orbit-services-rotator .orbit-service-1 .video-ring .skill-icon{animation-delay:0s!important}
+.skills-section .orbit-services-rotator .orbit-service-2 .video-ring .skill-icon{animation-delay:-.45s!important}
+.skills-section .orbit-services-rotator .orbit-service-3 .video-ring .skill-icon{animation-delay:-.9s!important}
+.skills-section .orbit-services-rotator .orbit-service-4 .video-ring .skill-icon{animation-delay:-1.35s!important}
+.skills-section .orbit-services-rotator .orbit-service-5 .video-ring .skill-icon{animation-delay:-1.8s!important}
+.skills-section .orbit-services-rotator .orbit-service-6 .video-ring .skill-icon{animation-delay:-2.25s!important}
+@keyframes coreExpertiseIconOnlyFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-49px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .skills-section .orbit-services-rotator .orbit-service .video-ring{animation:none!important}
+  .skills-section .orbit-services-rotator .orbit-service .video-ring .skill-icon{
+    animation:none!important;will-change:auto;
+  }
+}
+</style>
+
+
+
+<style id="core-expertise-counter-rotation-final-fix-v2">
+/* Correct orbit architecture: rotate the full-size parent, then counter-rotate each complete service node. */
+.skills-section .expertise-orbit{position:relative!important;overflow:visible!important}
+.skills-section .expertise-orbit > .orbit-services-rotator{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  margin:0!important;padding:0!important;
+  transform-origin:50% 50%!important;
+  animation:coreExpertiseParentOrbitV2 42s linear infinite!important;
+  will-change:transform;z-index:3;
+}
+.skills-section .orbit-services-rotator > .orbit-service{
+  animation:coreExpertiseNodeCounterV2 42s linear infinite!important;
+  transform-origin:50% 50%!important;
+  backface-visibility:hidden;will-change:transform;
+}
+@keyframes coreExpertiseParentOrbitV2{
+  from{transform:rotate(0deg)}to{transform:rotate(360deg)}
+}
+@keyframes coreExpertiseNodeCounterV2{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(-360deg)}
+}
+/* Disable older competing float transforms; the service node itself must own the counter-rotation. */
+.skills-section .orbit-services-rotator .orbit-service .video-ring,
+.skills-section .orbit-services-rotator .orbit-service .video-ring .skill-icon{
+  animation:none!important;transform:none!important;will-change:auto;
+}
+@media(prefers-reduced-motion:reduce){
+  .skills-section .expertise-orbit > .orbit-services-rotator{animation:none!important;transform:none!important}
+  .skills-section .orbit-services-rotator > .orbit-service{animation:none!important;transform:translate(-50%,-50%)!important;will-change:auto}
+}
+</style>
+
 </head>
 <body>
 <div class="topline"></div>
@@ -557,10 +818,6 @@
 <main>
 <section class="hero section home-hero-premium" id="home">
 <div class="home-hero-frame">
-<div class="home-hero-topline">
-<a class="home-mini-brand" href="#top"><span class="mini-mark">M.</span><span>MAIMUNUR <small>YOUTUBE SEO STRATEGIST</small></span></a>
-<span class="home-availability"><i></i> AVAILABLE FOR SELECT PROJECTS</span>
-</div>
 <div class="home-hero-main">
 <div class="home-hero-copy">
 <span class="home-overline"><b></b> ORGANIC CHANNEL GROWTH</span>
@@ -579,7 +836,7 @@
 <div class="home-visual-orbit orbit-inner"></div>
 <div class="home-portrait-glow"></div>
 <div class="home-portrait-ring">
-<img alt="Maimunur, YouTube SEO Strategist" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="assets/profile.webp"/>
+<img class="home-hero-cutout" alt="Maimunur, YouTube SEO Strategist" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="assets/hero-maimunur.webp"/>
 <span class="home-portrait-fallback">M.</span>
 </div>
 <div class="home-portrait-label"><b>MAIMUNUR</b><small>YOUTUBE SEO STRATEGIST</small></div>
@@ -687,16 +944,31 @@
 </section>
 <section class="section about-section" id="about"><div class="about-visual reveal"><div class="about-photo-orbit about-orbit-one"></div><div class="about-photo-orbit about-orbit-two"></div><div class="about-photo-wrap"><img alt="Maimunur, YouTube SEO Strategist" class="about-profile-photo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="assets/profile.webp"/><span class="about-photo-fallback">M.</span></div><div class="about-orbit"></div><div class="about-caption">MAIMUNUR<br/><small>STRATEGY • REACH • RESULTS</small></div></div><div class="about-copy reveal"><span class="kicker">ABOUT ME</span><h2>Videos get found when <em>the strategy is right.</em></h2><p class="about-lead">I’m Maimunur, a YouTube SEO Strategist. I help businesses, brands and creators strengthen their YouTube presence, improve discoverability and reach the right audience.</p><p>My work spans digital marketing strategy, SEO, social media marketing, content planning, search intent research, YouTube metadata and channel positioning. I connect audience understanding with practical execution and honest performance analysis.</p><div class="principles"><div><b>01</b><span><strong>Research first</strong><small>Understand the opportunity before optimizing.</small></span></div><div><b>02</b><span><strong>Intent before volume</strong><small>Relevance matters more than chasing numbers.</small></span></div><div><b>03</b><span><strong>Clarity over guesswork</strong><small>Every change should have a clear purpose.</small></span></div></div><a class="text-link" href="#contact">Let's discuss your channel <span>↗</span></a></div></section>
 <section class="section skills-section"><div class="section-head reveal"><div><span class="kicker">CORE EXPERTISE</span><h2>YouTube SEO expertise. <em>Focused execution.</em></h2></div><p>A broad digital marketing skill set, backed by focused YouTube SEO and organic discoverability expertise.</p></div>
-<div class="skills-grid video-skill-grid">
-<div class="skill reveal core-skill-card" data-core-skill="0" role="button" tabindex="0" aria-label="View Video SEO details"><div class="skill-ring video-ring" style="--p:95"><span aria-hidden="true" class="skill-icon">▶</span></div><b>Video SEO</b></div>
-<div class="skill reveal core-skill-card" data-core-skill="1" role="button" tabindex="0" aria-label="View Keyword Research details"><div class="skill-ring video-ring" style="--p:94"><span aria-hidden="true" class="skill-icon">⌕</span></div><b>Keyword Research</b></div>
-<div class="skill reveal core-skill-card" data-core-skill="2" role="button" tabindex="0" aria-label="View Metadata Strategy details"><div class="skill-ring video-ring" style="--p:93"><span aria-hidden="true" class="skill-icon">✎</span></div><b>Metadata Strategy</b></div>
-<div class="skill reveal core-skill-card" data-core-skill="3" role="button" tabindex="0" aria-label="View Search Intent details"><div class="skill-ring video-ring" style="--p:92"><span aria-hidden="true" class="skill-icon">◎</span></div><b>Search Intent</b></div>
-<div class="skill reveal core-skill-card" data-core-skill="4" role="button" tabindex="0" aria-label="View Channel Positioning details"><div class="skill-ring video-ring" style="--p:90"><span aria-hidden="true" class="skill-icon">↗</span></div><b>Channel Positioning</b></div>
-<div class="skill reveal core-skill-card" data-core-skill="5" role="button" tabindex="0" aria-label="View Performance Analysis details"><div class="skill-ring video-ring" style="--p:88"><span aria-hidden="true" class="skill-icon">▥</span></div><b>Performance Analysis</b></div>
-<div class="skill reveal core-skill-card" data-core-skill="6" role="button" tabindex="0" aria-label="View Digital Marketing details"><div class="skill-ring video-ring" style="--p:85"><span aria-hidden="true" class="skill-icon">◈</span></div><b>Digital Marketing</b></div>
-<div class="skill reveal core-skill-card" data-core-skill="7" role="button" tabindex="0" aria-label="View Social Media Strategy details"><div class="skill-ring video-ring" style="--p:85"><span aria-hidden="true" class="skill-icon">✦</span></div><b>Social Media Strategy</b></div>
-<div class="skill reveal core-skill-card" data-core-skill="8" role="button" tabindex="0" aria-label="View Content Marketing details"><div class="skill-ring video-ring" style="--p:84"><span aria-hidden="true" class="skill-icon">▤</span></div><b>Content Marketing</b></div>
+<div class="expertise-orbit reveal" aria-label="Six YouTube SEO services arranged around the central brand">
+  <div class="expertise-orbit-ring expertise-orbit-ring-one"></div>
+  <div class="expertise-orbit-ring expertise-orbit-ring-two"></div>
+  <button class="expertise-orbit-center" id="youtubeSeoCoreOpen" type="button" aria-label="Open YouTube SEO service overview"><img src="assets/youtube-seo-logo.png" alt="YouTube SEO" /></button>
+
+  <div class="orbit-services-rotator" aria-label="Rotating six services">
+  <div class="skill core-skill-card orbit-service orbit-service-1" data-core-skill="0" role="button" tabindex="0" aria-label="View Video SEO details">
+    <div class="skill-ring video-ring" style="--p:95"><span aria-hidden="true" class="skill-icon">▶</span></div><b>Video SEO</b>
+  </div>
+  <div class="skill core-skill-card orbit-service orbit-service-2" data-core-skill="1" role="button" tabindex="0" aria-label="View Keyword Research details">
+    <div class="skill-ring video-ring" style="--p:94"><span aria-hidden="true" class="skill-icon">⌕</span></div><b>Keyword Research</b>
+  </div>
+  <div class="skill core-skill-card orbit-service orbit-service-3" data-core-skill="2" role="button" tabindex="0" aria-label="View Metadata Strategy details">
+    <div class="skill-ring video-ring" style="--p:93"><span aria-hidden="true" class="skill-icon">✎</span></div><b>Metadata Strategy</b>
+  </div>
+  <div class="skill core-skill-card orbit-service orbit-service-4" data-core-skill="3" role="button" tabindex="0" aria-label="View Search Intent details">
+    <div class="skill-ring video-ring" style="--p:92"><span aria-hidden="true" class="skill-icon">◎</span></div><b>Search Intent</b>
+  </div>
+  <div class="skill core-skill-card orbit-service orbit-service-5" data-core-skill="4" role="button" tabindex="0" aria-label="View Channel Positioning details">
+    <div class="skill-ring video-ring" style="--p:90"><span aria-hidden="true" class="skill-icon">↗</span></div><b>Channel Positioning</b>
+  </div>
+  <div class="skill core-skill-card orbit-service orbit-service-6" data-core-skill="5" role="button" tabindex="0" aria-label="View Performance Analysis details">
+    <div class="skill-ring video-ring" style="--p:88"><span aria-hidden="true" class="skill-icon">▥</span></div><b>Performance Analysis</b>
+  </div>
+  </div>
 </div>
 <div aria-label="Marketing and SEO tools" class="skills-tools reveal"><div class="skills-tools-track">
 <span>✦ Video Analytics</span><span>✦ YouTube Studio</span><span>✦ Search Console</span><span>✦ Google Ads</span><span>✦ Meta Ads Manager</span><span>✦ Ahrefs</span><span>✦ Semrush</span><span>✦ VidIQ</span><span>✦ Facebook Ads</span><span>✦ TubeBuddy</span><span>✦ Morningfame</span><span>✦ TubeRanker</span><span>✦ Keyword Tool Pro</span>
@@ -749,6 +1021,23 @@
 <div aria-hidden="true" class="modal" id="projectModal"><div class="modal-backdrop" data-close=""></div><div aria-labelledby="modalTitle" aria-modal="true" class="modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-close="">×</button><span class="kicker" id="modalKicker">CASE STUDY</span><h2 id="modalTitle">Project details</h2><div class="modal-numbers" id="modalNumbers"></div><p id="modalDescription"></p><div class="modal-note">For a complete verified case study, add the original YouTube Studio analytics screenshots, date range and exact optimization scope.</div><div class="case-study-modal-actions"><a class="btn btn-gold" href="#contact" id="modalCta">Discuss a similar project ↗</a><button class="btn btn-outline" id="modalNext" type="button">Next: Case Study →</button></div></div></div>
 <div aria-hidden="true" class="modal process-modal" id="processModal"><div class="modal-backdrop" data-process-close=""></div><div aria-labelledby="processModalTitle" aria-modal="true" class="modal-panel process-modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-process-close="">×</button><span class="kicker" id="processModalKicker">HOW I WORK · STAGE 01</span><h2 id="processModalTitle">Channel Discovery</h2><p id="processModalIntro"></p><div class="process-modal-content"><div><h3>WHAT HAPPENS</h3><ul id="processModalSteps"></ul><h3>BEST FOR</h3><p id="processModalBest"></p></div><div><h3>HOW IT WORKS</h3><p id="processModalHow"></p><h3>WHAT I NEED FROM YOU</h3><p id="processModalInput"></p><h3>WHAT YOU GET</h3><p id="processModalOutput"></p></div></div><div class="process-modal-portfolio" id="processModalPortfolio"></div><div class="process-modal-actions"><a class="btn btn-gold" href="#contact" id="processModalQuote">Get a Quote</a><button class="btn process-next-btn" id="processModalNext" type="button">Next: Keyword Strategy →</button></div></div></div>
 <div aria-hidden="true" class="modal service-modal" id="serviceModal"><div class="modal-backdrop" data-service-close=""></div><div aria-labelledby="serviceModalTitle" aria-modal="true" class="modal-panel service-modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-service-close="">×</button><span class="kicker" id="serviceModalKicker">YOUTUBE SEO SERVICE</span><h2 id="serviceModalTitle">Service details</h2><p id="serviceModalIntro"></p><div class="service-modal-columns"><div class="service-included-column"><h3>WHAT'S INCLUDED</h3><ul id="serviceModalIncluded"></ul></div><div class="service-best-column"><h3>BEST FOR</h3><p id="serviceModalBestFor"></p></div></div><div class="service-proof" id="serviceProof"></div><div class="service-modal-actions"><a class="btn btn-gold" href="#contact" id="serviceModalQuote">Get a Quote</a><button class="btn service-next-btn" id="serviceModalNext" type="button">Next: Video Metadata Optimization →</button></div></div></div>
+<div aria-hidden="true" class="modal service-modal" id="youtubeSeoCoreModal">
+  <div class="modal-backdrop" data-youtube-core-close=""></div>
+  <div aria-labelledby="youtubeSeoCoreTitle" aria-modal="true" class="modal-panel service-modal-panel youtube-core-panel" role="dialog">
+    <button aria-label="Close" class="modal-close" data-youtube-core-close="">×</button>
+    <span class="kicker">YOUTUBE SEO · COMPLETE OPTIMIZATION</span>
+    <h2 id="youtubeSeoCoreTitle">A complete strategy for better discovery.</h2>
+    <p class="youtube-core-intro">A practical, research-led workflow that connects your channel, videos and audience signals—so every optimization has a clear purpose.</p>
+    <div class="youtube-core-services">
+      <article><span class="youtube-core-number">01</span><div><h3>Channel Audit</h3><p>Review channel setup, niche positioning, existing video performance and SEO health. Identify discoverability gaps and prioritize the improvements that matter most.</p></div></article>
+      <article><span class="youtube-core-number">02</span><div><h3>Keyword Research</h3><p>Research audience search behaviour, relevant keywords, long-tail queries and competitor topics. Build a focused keyword direction matched to your content and viewers.</p></div></article>
+      <article><span class="youtube-core-number">03</span><div><h3>Title, Description &amp; Tags Optimization</h3><p>Create clear, compelling titles and useful descriptions, then apply relevant tags and supporting metadata. Keep every element accurate to the video and its search intent.</p></div></article>
+      <article><span class="youtube-core-number">04</span><div><h3>Thumbnail &amp; Playlist Organization</h3><p>Improve thumbnail clarity and topic alignment, then organize related videos into purposeful playlists to make browsing and continued viewing easier.</p></div></article>
+      <article><span class="youtube-core-number">05</span><div><h3>Analytics Reporting</h3><p>Review impressions, CTR, retention and traffic sources to understand performance. Turn the findings into practical next steps and ongoing optimization priorities.</p></div></article>
+    </div>
+    <div class="youtube-core-footer"><span>Research → Optimize → Measure → Improve</span><div class="youtube-core-actions"><a class="btn btn-gold" href="#contact" id="youtubeSeoCoreQuote">Get a Quote ↗</a><button class="btn youtube-core-next-btn" type="button" id="youtubeSeoCoreNext">Next: Video SEO →</button></div></div>
+  </div>
+</div>
 <div aria-hidden="true" class="modal service-modal" id="coreExpertiseModal"><div class="modal-backdrop" data-core-close=""></div><div aria-labelledby="coreExpertiseTitle" aria-modal="true" class="modal-panel service-modal-panel" role="dialog"><button aria-label="Close" class="modal-close" data-core-close="">×</button><span class="kicker">CORE EXPERTISE · SERVICE DETAILS</span><h2 id="coreExpertiseTitle">Video SEO</h2><p id="coreExpertiseIntro"></p><div class="service-modal-columns"><div class="service-included-column"><h3>WHAT'S INCLUDED</h3><ul id="coreExpertiseIncluded"></ul></div><div class="service-best-column"><h3>BEST FOR</h3><p id="coreExpertiseBestFor"></p></div></div><div class="service-modal-actions"><a class="btn btn-gold" href="#contact" id="coreExpertiseQuote">Get a Quote ↗</a><button class="btn service-next-btn" id="coreExpertiseNext" type="button">Next: Keyword Research →</button></div></div></div>
 <script src="config.js?v=cardfix2"></script><script src="script.js?v=fix1"></script>
 
@@ -831,4 +1120,357 @@ body[data-theme="vibrant-violet"]{--portrait-start:#d2c0ff;--portrait-mid:#9871f
 })();
 </script>
 <script src="mobile-border.js?v=1"></script>
+
+<style id="six-service-orbit-layout">
+.video-skill-grid{position:relative;display:block;width:min(100%,760px);height:560px;margin:10px auto 24px;padding:0}
+.video-skill-grid>.core-skill-card{position:absolute;width:150px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;left:50%;top:50%;transform:translate(-50%,-50%)}
+.video-skill-grid>.core-skill-card:nth-child(1){left:50%;top:5%}
+.video-skill-grid>.core-skill-card:nth-child(2){left:84%;top:27%}
+.video-skill-grid>.core-skill-card:nth-child(3){left:84%;top:73%}
+.video-skill-grid>.core-skill-card:nth-child(4){left:50%;top:95%}
+.video-skill-grid>.core-skill-card:nth-child(5){left:16%;top:73%}
+.video-skill-grid>.core-skill-card:nth-child(6){left:16%;top:27%}
+.video-skill-grid>.core-skill-card:hover{transform:translate(-50%,-50%) translateY(-5px)}
+.video-skill-grid .video-ring{width:118px;height:118px;margin:0 auto 12px}
+@media(max-width:900px){.video-skill-grid{width:min(100%,650px);height:500px}.video-skill-grid>.core-skill-card{width:135px}.video-skill-grid .video-ring{width:104px;height:104px}}
+@media(max-width:680px){.video-skill-grid{width:100%;height:430px;margin:8px auto 18px}.video-skill-grid>.core-skill-card{width:112px;min-height:120px}.video-skill-grid>.core-skill-card:nth-child(1){left:50%;top:4%}.video-skill-grid>.core-skill-card:nth-child(2){left:83%;top:28%}.video-skill-grid>.core-skill-card:nth-child(3){left:83%;top:72%}.video-skill-grid>.core-skill-card:nth-child(4){left:50%;top:96%}.video-skill-grid>.core-skill-card:nth-child(5){left:17%;top:72%}.video-skill-grid>.core-skill-card:nth-child(6){left:17%;top:28%}.video-skill-grid .video-ring{width:82px;height:82px;margin-bottom:8px}.video-skill-grid .video-ring:before{inset:6px}.video-skill-grid .video-ring .skill-icon{width:30px;height:30px;font-size:18px}.video-skill-grid .skill b{font-size:9px;line-height:1.3}}
+
+/* Central YouTube SEO logo: reduced scale, contained within the existing orbit hub. */
+.skills-section .expertise-orbit-center{overflow:hidden;padding:12px;box-sizing:border-box;}
+.skills-section .expertise-orbit-center img{display:block;width:88%;height:70%;max-width:144px;max-height:104px;object-fit:contain;object-position:center;margin:auto;}
+@media(max-width:680px){.skills-section .expertise-orbit-center{padding:8px}.skills-section .expertise-orbit-center img{width:86%;height:68%;max-height:82px}}
+
+/* Theme-reactive glow and text for the six-service YouTube SEO orbit. */
+.skills-section .expertise-orbit-ring-one{
+  border-width:2.5px!important;
+  box-shadow:0 0 16px color-mix(in srgb,var(--teal) 42%,transparent),
+             0 0 34px color-mix(in srgb,var(--teal) 25%,transparent),
+             inset 0 0 16px color-mix(in srgb,var(--teal) 15%,transparent)!important;
+}
+.skills-section .expertise-orbit-ring-two{
+  border-width:2px!important;
+  box-shadow:0 0 17px color-mix(in srgb,var(--gold) 34%,transparent),
+             0 0 32px color-mix(in srgb,var(--gold) 19%,transparent)!important;
+}
+.skills-section .expertise-orbit-center{
+  appearance:none;cursor:pointer;color:var(--text);
+  background:radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--gold) 18%,var(--panel2)),var(--panel) 72%);
+  border:2px solid var(--gold);
+  box-shadow:0 0 0 8px color-mix(in srgb,var(--gold) 12%,transparent),
+             0 0 24px color-mix(in srgb,var(--gold) 35%,transparent),
+             0 0 52px color-mix(in srgb,var(--teal) 20%,transparent),
+             0 12px 42px rgba(0,0,0,.28);
+  transition:border-color .35s ease,box-shadow .35s ease,filter .25s ease;
+}
+.skills-section .expertise-orbit-center:hover,
+.skills-section .expertise-orbit-center:focus-visible{
+  border-color:var(--gold2);filter:brightness(1.08);
+  box-shadow:0 0 0 10px color-mix(in srgb,var(--gold) 15%,transparent),
+             0 0 32px color-mix(in srgb,var(--gold) 48%,transparent),
+             0 0 64px color-mix(in srgb,var(--teal) 28%,transparent);
+  outline:2px solid var(--gold2);outline-offset:5px;
+}
+.skills-section .expertise-orbit-ring-one{
+  border-color:color-mix(in srgb,var(--teal) 62%,transparent);
+  box-shadow:0 0 12px color-mix(in srgb,var(--teal) 22%,transparent),inset 0 0 12px color-mix(in srgb,var(--teal) 10%,transparent);
+}
+.skills-section .expertise-orbit-ring-two{
+  border-color:color-mix(in srgb,var(--gold) 60%,transparent);
+  box-shadow:0 0 14px color-mix(in srgb,var(--gold) 18%,transparent);
+}
+.skills-section .orbit-service{
+  color:var(--text);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 96%,var(--gold) 4%),var(--panel) 88%);
+  border-color:color-mix(in srgb,var(--gold) 42%,var(--line));
+  box-shadow:0 8px 26px rgba(0,0,0,.18),0 0 13px color-mix(in srgb,var(--teal) 13%,transparent);
+}
+.skills-section .orbit-service>b{color:var(--text);transition:color .35s ease}
+.skills-section .orbit-service .video-ring{
+  background:conic-gradient(from -90deg,var(--gold2),var(--gold) 42%,var(--teal) 78%,var(--gold2));
+  box-shadow:0 0 10px color-mix(in srgb,var(--gold) 45%,transparent),
+             0 0 24px color-mix(in srgb,var(--teal) 22%,transparent),
+             inset 0 0 8px rgba(255,255,255,.2);
+  transition:background .35s ease,box-shadow .35s ease;
+}
+.skills-section .orbit-service .video-ring:before{background:var(--panel)!important}
+.skills-section .orbit-service .skill-icon{color:var(--gold2);text-shadow:0 0 12px color-mix(in srgb,var(--gold) 45%,transparent)}
+.skills-section .orbit-service:hover,.skills-section .orbit-service:focus-visible{
+  border-color:var(--gold2);
+  box-shadow:0 12px 30px rgba(0,0,0,.25),0 0 0 2px color-mix(in srgb,var(--gold) 18%,transparent),0 0 26px color-mix(in srgb,var(--teal) 30%,transparent);
+}
+.skills-section .expertise-orbit-center img{pointer-events:none}
+.youtube-core-panel{width:min(820px,100%);border-color:var(--gold);box-shadow:var(--shadow),0 0 34px color-mix(in srgb,var(--teal) 18%,transparent)}
+.youtube-core-panel h2{color:var(--text);font-size:clamp(25px,4vw,34px);line-height:1.2;max-width:650px}
+.youtube-core-intro{color:var(--muted)!important;max-width:690px;line-height:1.8}
+.youtube-core-services{display:grid;gap:0;margin:22px 0;border-top:1px solid var(--line)}
+.youtube-core-services article{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.youtube-core-number{font:700 17px var(--serif);color:var(--gold2);text-shadow:0 0 12px color-mix(in srgb,var(--gold) 28%,transparent)}
+.youtube-core-services h3{font-size:14px;line-height:1.35;margin:0 0 5px;color:var(--text)}
+.youtube-core-services p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
+.youtube-core-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:4px}
+.youtube-core-footer>span{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--gold2)}
+.youtube-core-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.youtube-core-actions .btn{min-height:48px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.youtube-core-next-btn{background:transparent!important;color:var(--text)!important;border:1px solid color-mix(in srgb,var(--gold) 52%,var(--line))!important;border-radius:12px;font-weight:700}
+.youtube-core-next-btn:hover,.youtube-core-next-btn:focus-visible{border-color:var(--gold2)!important;box-shadow:0 0 18px color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold2)!important}
+@media(max-width:560px){.youtube-core-actions{width:100%;display:grid;grid-template-columns:1fr}.youtube-core-actions .btn{width:100%}}
+@media(max-width:560px){.youtube-core-panel{padding:27px 19px}.youtube-core-services article{grid-template-columns:32px 1fr;gap:10px;padding:14px 0}.youtube-core-services p{font-size:11px}.youtube-core-footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.skills-section .expertise-orbit-center,.skills-section .orbit-service .video-ring{transition:none}}
+
+</style>
+
+
+<style id="core-expertise-orbit-rotation-fix">
+/* Rotate only the two visible Core Expertise orbit rings. Keep their center point fixed. */
+.skills-section .expertise-orbit-ring-one,
+.skills-section .expertise-orbit-ring-two{
+  transform-origin:50% 50% !important;
+  will-change:transform;
+}
+.skills-section .expertise-orbit-ring-one{
+  animation:core-expertise-cyan-orbit 28s linear infinite !important;
+}
+.skills-section .expertise-orbit-ring-two{
+  animation:core-expertise-gold-orbit 20s linear infinite !important;
+}
+@keyframes core-expertise-cyan-orbit{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+@keyframes core-expertise-gold-orbit{
+  from{transform:translate(-50%,-50%) rotate(360deg)}
+  to{transform:translate(-50%,-50%) rotate(0deg)}
+}
+</style>
+
 </body></html>
+<style id="sitewide-theme-consistency-fix">
+/* Make every section, including the custom Home hero, consume the active theme tokens. */
+body{color:var(--text)!important;transition:color .4s ease}
+body[data-theme] .section:not(.home-hero-premium){color:var(--text)}
+body[data-theme] .section:not(.home-hero-premium) h1,body[data-theme] .section:not(.home-hero-premium) h2,body[data-theme] .section:not(.home-hero-premium) h3,
+body[data-theme] .section:not(.home-hero-premium) h4,body[data-theme] .section:not(.home-hero-premium) strong,body[data-theme] .section:not(.home-hero-premium) b{color:var(--text)}
+body[data-theme] .section:not(.home-hero-premium) p,body[data-theme] .section:not(.home-hero-premium) .muted,body[data-theme] .section:not(.home-hero-premium) small,
+body[data-theme] .section:not(.home-hero-premium) .section-subtitle,body[data-theme] .section:not(.home-hero-premium) .section-lead{color:var(--muted)}
+body[data-theme] .section:not(.home-hero-premium) em,body[data-theme] .section:not(.home-hero-premium) .accent,body[data-theme] .section:not(.home-hero-premium) .eyebrow,
+body[data-theme] .section:not(.home-hero-premium) .section-kicker,body[data-theme] .section:not(.home-hero-premium) .price-label,
+body[data-theme] .section:not(.home-hero-premium) .reference-price,body[data-theme] .section:not(.home-hero-premium) .reference-price-sub,
+body[data-theme] .section:not(.home-hero-premium) .pricing-intro h2 em,body[data-theme] .section:not(.home-hero-premium) .pricing-subgroup h2 em{color:var(--gold)!important}
+body[data-theme] .section:not(.home-hero-premium) .service-card,body[data-theme] .section:not(.home-hero-premium) .process-step,
+body[data-theme] .section:not(.home-hero-premium) .project-card,body[data-theme] .section:not(.home-hero-premium) .custom-service-card,
+body[data-theme] .section:not(.home-hero-premium) .reference-price-card,body[data-theme] .section:not(.home-hero-premium) .core-skill-card,
+body[data-theme] .section:not(.home-hero-premium) .review-card,body[data-theme] .section:not(.home-hero-premium) .pricing-gold-panel,
+body[data-theme] .section:not(.home-hero-premium) .price-card,body[data-theme] .section:not(.home-hero-premium) .pricing-custom,
+body[data-theme] .section:not(.home-hero-premium) .contact-card,body[data-theme] .section:not(.home-hero-premium) .info-card{
+ background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important;
+ transition:background .4s ease,color .4s ease,border-color .4s ease,box-shadow .35s ease;
+}
+body[data-theme] .section:not(.home-hero-premium) .service-card p,body[data-theme] .section:not(.home-hero-premium) .process-step p,
+body[data-theme] .section:not(.home-hero-premium) .project-card p,body[data-theme] .section:not(.home-hero-premium) .custom-service-card p,
+body[data-theme] .section:not(.home-hero-premium) .reference-price-card p,body[data-theme] .section:not(.home-hero-premium) .core-skill-card p,
+body[data-theme] .section:not(.home-hero-premium) .review-card p,body[data-theme] .section:not(.home-hero-premium) .price-card p{color:var(--muted)!important}
+body[data-theme] .section:not(.home-hero-premium) .btn,body[data-theme] .section:not(.home-hero-premium) button:not(.theme-toggle):not(.theme-option),
+body[data-theme] .section:not(.home-hero-premium) .nav-cta{border-color:var(--gold)!important}
+body[data-theme] .section:not(.home-hero-premium) .btn-primary,body[data-theme] .section:not(.home-hero-premium) .pricing-panel-btn,
+body[data-theme] .section:not(.home-hero-premium) .reference-badge,body[data-theme] .section:not(.home-hero-premium) .price-badge{
+ background:var(--gold)!important;color:var(--bg)!important;border-color:var(--gold)!important;
+}
+body[data-theme] .section:not(.home-hero-premium) a:not(.btn):not(.brand):not(.nav-cta){text-decoration-color:var(--gold)}
+body[data-theme] .section:not(.home-hero-premium) input,body[data-theme] .section:not(.home-hero-premium) textarea,body[data-theme] .section:not(.home-hero-premium) select{
+ background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important;
+}
+body[data-theme] .section:not(.home-hero-premium) input::placeholder,body[data-theme] .section:not(.home-hero-premium) textarea::placeholder{color:var(--muted)!important}
+body[data-theme] .section:not(.home-hero-premium) .pricing-pill{background:var(--panel2)!important;color:var(--muted)!important;border-color:var(--line)!important}
+body[data-theme] .section:not(.home-hero-premium) .reference-card-top h3,body[data-theme] .section:not(.home-hero-premium) .price-card h3{color:var(--text)!important}
+body[data-theme] .section:not(.home-hero-premium) .reference-price-card:hover,body[data-theme] .section:not(.home-hero-premium) .price-card:hover,
+body[data-theme] .section:not(.home-hero-premium) .service-card:hover,body[data-theme] .section:not(.home-hero-premium) .project-card:hover{
+ border-color:var(--gold)!important;box-shadow:0 14px 34px color-mix(in srgb,var(--gold) 14%,transparent)!important;
+}
+/* Header, footer and global navigation accents follow the selected palette too. */
+body[data-theme] .header,body[data-theme] .footer{background:color-mix(in srgb,var(--bg) 94%,transparent)!important;border-color:var(--line)!important;color:var(--text)!important}
+body[data-theme] .header a,body[data-theme] .footer a,body[data-theme] .footer p{color:var(--text)}
+body[data-theme] .topline{background:linear-gradient(90deg,var(--gold),var(--teal),var(--gold))!important}
+</style>
+
+<style id="pricing-budget-visibility-fix">
+/* Targeted visibility repair: budget prompt, CTA, and the callout directly below it. */
+body[data-theme] #pricing .pricing-budget-line{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  color:var(--text)!important;text-align:center!important;
+}
+body[data-theme] #pricing .reference-discuss-btn{
+  display:table!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:2!important;
+  background:linear-gradient(120deg,var(--gold2),var(--gold))!important;
+  color:#17130b!important;border:1px solid var(--gold)!important;
+}
+body[data-theme] #pricing .pricing-gold-panel{
+  display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;
+  background:linear-gradient(115deg,var(--gold),var(--gold2))!important;
+  color:#211a0c!important;border:1px solid var(--gold)!important;
+}
+body[data-theme] #pricing .pricing-gold-panel h2,
+body[data-theme] #pricing .pricing-gold-panel>p,
+body[data-theme] #pricing .pricing-gold-panel .pricing-panel-note,
+body[data-theme] #pricing .pricing-gold-panel .pricing-steps b,
+body[data-theme] #pricing .pricing-gold-panel .pricing-steps strong{
+  visibility:visible!important;opacity:1!important;color:#211a0c!important;
+}
+body[data-theme] #pricing .pricing-gold-panel .pricing-panel-btn{
+  visibility:visible!important;opacity:1!important;
+  background:#11191a!important;color:#f5f1e8!important;border:1px solid rgba(17,25,26,.35)!important;
+}
+</style>
+
+<style id="core-expertise-final-orbit-layout">
+/* Scoped Core Expertise refinement only: six circular service nodes on one outer orbit. */
+.skills-section .expertise-orbit{
+  position:relative!important;isolation:isolate;
+  width:min(100%,760px)!important;height:560px!important;
+  margin:12px auto 42px!important;
+}
+.skills-section .expertise-orbit-ring{
+  position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%);border-radius:50%!important;
+  aspect-ratio:1/1;pointer-events:none;
+}
+.skills-section .expertise-orbit-ring-one{width:500px!important;height:500px!important}
+.skills-section .expertise-orbit-ring-two{width:350px!important;height:350px!important}
+.skills-section .expertise-orbit-center{
+  position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;z-index:2;
+  display:grid;place-items:center;border-radius:50%!important;
+}
+.skills-section .orbit-service{
+  position:absolute!important;z-index:3;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:138px!important;min-height:120px!important;
+  padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+  /* Keep the centering translation in the animation keyframes; an !important
+     transform here would override the counter-rotation animation entirely. */
+  transform:translate(-50%,-50%);
+  cursor:pointer;text-align:center;
+}
+.skills-section .orbit-service-1{left:50%!important;top:7%!important}
+.skills-section .orbit-service-2{left:84%!important;top:29%!important;right:auto!important}
+.skills-section .orbit-service-3{left:84%!important;top:71%!important;right:auto!important;bottom:auto!important}
+.skills-section .orbit-service-4{left:50%!important;top:93%!important;bottom:auto!important}
+.skills-section .orbit-service-5{left:16%!important;top:71%!important;bottom:auto!important}
+.skills-section .orbit-service-6{left:16%!important;top:29%!important}
+.skills-section .orbit-service .video-ring{
+  flex:0 0 auto;width:84px!important;height:84px!important;margin:0 0 9px!important;
+  border-radius:50%!important;display:grid!important;place-items:center!important;
+  animation:none!important;
+}
+.skills-section .orbit-service .video-ring:before{inset:7px!important;border-radius:50%!important}
+.skills-section .orbit-service .video-ring .skill-icon{
+  display:grid;place-items:center;width:38px!important;height:38px!important;
+  border-radius:50%!important;font-size:20px!important;line-height:1;
+  animation:none!important;
+}
+.skills-section .orbit-service>b{
+  display:block!important;max-width:138px!important;min-height:0!important;
+  font-size:12px!important;line-height:1.35!important;font-weight:700!important;
+  text-align:center!important;color:var(--text)!important;
+}
+.skills-section .orbit-service:hover,.skills-section .orbit-service:focus-visible{
+  filter:brightness(1.16) drop-shadow(0 0 12px color-mix(in srgb,var(--teal) 34%,transparent))!important;
+  outline:none!important;
+}
+.skills-section .orbit-service:focus-visible .video-ring{outline:2px solid var(--gold2);outline-offset:5px}
+@media(max-width:760px){
+  .skills-section .expertise-orbit{width:min(100%,500px)!important;height:470px!important;margin:8px auto 32px!important}
+  .skills-section .expertise-orbit-ring-one{width:min(82vw,370px)!important;height:min(82vw,370px)!important}
+  .skills-section .expertise-orbit-ring-two{width:min(58vw,260px)!important;height:min(58vw,260px)!important}
+  .skills-section .expertise-orbit-center{width:126px!important;height:126px!important}
+  .skills-section .expertise-orbit-center img{width:88px!important;height:88px!important;max-height:88px!important}
+  .skills-section .orbit-service{width:104px!important;min-height:100px!important}
+  .skills-section .orbit-service-1{left:50%!important;top:8%!important}
+  .skills-section .orbit-service-2{left:84%!important;top:29%!important}
+  .skills-section .orbit-service-3{left:84%!important;top:71%!important}
+  .skills-section .orbit-service-4{left:50%!important;top:92%!important}
+  .skills-section .orbit-service-5{left:16%!important;top:71%!important}
+  .skills-section .orbit-service-6{left:16%!important;top:29%!important}
+  .skills-section .orbit-service .video-ring{width:66px!important;height:66px!important;margin-bottom:7px!important}
+  .skills-section .orbit-service .video-ring:before{inset:6px!important}
+  .skills-section .orbit-service .video-ring .skill-icon{width:30px!important;height:30px!important;font-size:17px!important}
+  .skills-section .orbit-service>b{font-size:10px!important;max-width:104px!important}
+}
+@media(max-width:390px){
+  .skills-section .expertise-orbit{height:430px!important}
+  .skills-section .expertise-orbit-center{width:108px!important;height:108px!important}
+  .skills-section .expertise-orbit-center img{width:76px!important;height:76px!important;max-height:76px!important}
+  .skills-section .orbit-service{width:92px!important;min-height:88px!important}
+  .skills-section .orbit-service .video-ring{width:58px!important;height:58px!important}
+  .skills-section .orbit-service>b{font-size:9px!important;max-width:92px!important}
+}
+@media(prefers-reduced-motion:reduce){.skills-section .orbit-service,.skills-section .orbit-service .video-ring{transition:none!important;animation:none!important}}
+</style>
+
+<style id="core-expertise-six-circle-float">
+/* Smooth, staggered vertical floating for the six Core Expertise service circles. */
+.skills-section .orbit-services-rotator .orbit-service .video-ring{
+  animation:coreExpertiseCircleFloat 3.6s ease-in-out infinite!important;
+  will-change:transform;
+}
+.skills-section .orbit-services-rotator .orbit-service .video-ring .skill-icon{
+  animation:coreExpertiseIconFloat 2.8s ease-in-out infinite!important;
+  will-change:transform;
+}
+.skills-section .orbit-services-rotator .orbit-service-1 .video-ring,
+.skills-section .orbit-services-rotator .orbit-service-1 .skill-icon{animation-delay:0s!important}
+.skills-section .orbit-services-rotator .orbit-service-2 .video-ring{animation-delay:-.6s!important}
+.skills-section .orbit-services-rotator .orbit-service-2 .skill-icon{animation-delay:-.35s!important}
+.skills-section .orbit-services-rotator .orbit-service-3 .video-ring{animation-delay:-1.2s!important}
+.skills-section .orbit-services-rotator .orbit-service-3 .skill-icon{animation-delay:-.7s!important}
+.skills-section .orbit-services-rotator .orbit-service-4 .video-ring{animation-delay:-1.8s!important}
+.skills-section .orbit-services-rotator .orbit-service-4 .skill-icon{animation-delay:-1.05s!important}
+.skills-section .orbit-services-rotator .orbit-service-5 .video-ring{animation-delay:-2.4s!important}
+.skills-section .orbit-services-rotator .orbit-service-5 .skill-icon{animation-delay:-1.4s!important}
+.skills-section .orbit-services-rotator .orbit-service-6 .video-ring{animation-delay:-3s!important}
+.skills-section .orbit-services-rotator .orbit-service-6 .skill-icon{animation-delay:-1.75s!important}
+@keyframes coreExpertiseCircleFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-7px)}
+}
+@keyframes coreExpertiseIconFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .skills-section .orbit-services-rotator .orbit-service .video-ring,
+  .skills-section .orbit-services-rotator .orbit-service .video-ring .skill-icon{
+    animation:none!important;will-change:auto;
+  }
+}
+</style>
+
+
+
+<style id="core-expertise-label-counter-rotation">
+/*
+  Counter-rotate each complete service node at exactly the same duration
+  as its parent orbit. Preserve translate(-50%, -50%) so all six nodes
+  remain centered on their intended orbit coordinates while staying upright.
+*/
+.skills-section .orbit-services-rotator .orbit-service{
+  animation:core-expertise-service-counter-rotation-fixed 42s linear infinite!important;
+  transform-origin:50% 50%!important;
+  backface-visibility:hidden;
+  will-change:transform;
+}
+@keyframes core-expertise-service-counter-rotation-fixed{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(-360deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .skills-section .orbit-services-rotator{animation:none!important}
+  .skills-section .orbit-services-rotator .orbit-service{
+    animation:none!important;
+    transform:translate(-50%,-50%)!important;
+    will-change:auto;
+  }
+}
+</style>

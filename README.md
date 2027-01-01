@@ -40,3 +40,7 @@ This is a static website and requires no build step.
 
 ## Footer social profiles
 The footer displays only five brand icons: LinkedIn, Instagram, Facebook, Upwork, and Fiverr. Their profile URLs are configured in `config.js`. Email remains in the contact section and WhatsApp remains available through the floating contact button.
+
+
+## Reference-inspired redesign
+This version adds a dark navy/red/blue visual treatment inspired by the supplied Developer Som reference video, while preserving Maimunur's YouTube SEO content, images, pricing, case studies, reviews, and contact flow. The new overrides are in `reference-redesign.css`.
