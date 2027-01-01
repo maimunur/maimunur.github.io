@@ -331,51 +331,13 @@
  });
  const wa=$('#whatsappLink');
  if(wa){if(whatsapp){wa.href=`https://wa.me/${whatsapp}`;wa.target='_blank';wa.rel='noopener noreferrer';wa.title='Chat on WhatsApp';}else{wa.href='#contact';wa.title='Add your WhatsApp number in config.js';}}
- // Submit enquiries through FormSubmit's AJAX endpoint. If the endpoint is
- // unavailable (offline, blocked, or not yet activated), show a reliable mailto
- // fallback containing every field instead of silently losing the enquiry.
- form.addEventListener('submit', async e => {
-   e.preventDefault();
-   const status = $('#formStatus');
-   if (!email) { status.textContent = 'Please add your email address to config.js before accepting enquiries.'; return; }
-   const data = new FormData(form);
-   if (data.get('_honey')) return;
-   const button = form.querySelector('.submit-btn');
-   const original = button.innerHTML;
-   button.disabled = true;
-   button.textContent = 'Sending…';
-   status.textContent = 'Sending your inquiry…';
-   const subjectText = 'YouTube SEO project inquiry — ' + (data.get('name') || '');
-   const bodyText = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nService: ${data.get('service')}\n\nProject details: ${data.get('message')}`;
-   const mailto = `mailto:${email}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
-   try {
-     const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
-       method: 'POST',
-       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-       body: JSON.stringify(Object.fromEntries(data.entries()))
-     });
-     const raw = await response.text();
-     let result = {};
-     try { result = raw ? JSON.parse(raw) : {}; } catch (_) {}
-     if (!response.ok || !(result.success === true || result.success === 'true')) {
-       throw new Error(result.message || `Submission failed (${response.status})`);
-     }
-     form.reset();
-     status.textContent = 'Thank you! Your project inquiry has been sent.';
-   } catch (error) {
-     status.textContent = '';
-     const note = document.createElement('span');
-     note.textContent = 'Online sending was not confirmed. Send your inquiry by email instead: ';
-     const link = document.createElement('a');
-     link.href = mailto;
-     link.textContent = 'Open pre-filled email';
-     link.style.cssText = 'color:inherit;text-decoration:underline;font-weight:700';
-     status.append(note, link);
-   } finally {
-     button.disabled = false;
-     button.innerHTML = original;
-   }
- });
+ // Use FormSubmit's standard HTML POST flow. This avoids AJAX/CORS failures
+ // on static hosting and lets FormSubmit handle the browser submission directly.
+ if (form && email) {
+   form.action = `https://formsubmit.co/${encodeURIComponent(email)}`;
+   form.method = 'POST';
+ }
+
 })();
 
 
