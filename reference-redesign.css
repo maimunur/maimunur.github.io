@@ -351,3 +351,20 @@ footer{border-top-color:rgba(255,255,255,.1)}
   .skills-section .orbit-services-rotator .orbit-service-1{top:0%!important}
   .skills-section .orbit-services-rotator .orbit-service-4{top:100%!important}
 }
+
+/* Orbit visibility: both inner rings turn clockwise, with a gap and a moving light */
+.skills-section .expertise-orbit-ring-one{animation:expertise-spin 14s linear infinite!important;border-style:solid!important;border-top-color:transparent!important;border-bottom-color:transparent!important}
+.skills-section .expertise-orbit-ring-two{animation:expertise-spin 8s linear infinite!important;border-style:solid!important;border-left-color:transparent!important}
+.skills-section .expertise-orbit-ring-one::after,.skills-section .expertise-orbit-ring-two::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff}
+/* dot sits on the ring line, at the 45-degree point */
+.skills-section .expertise-orbit-ring-one::after{left:calc(85.36% - 8px);top:calc(14.64% - 8px);box-shadow:0 0 8px 4px #38bdf8,0 0 24px 8px rgba(56,189,248,.6)}
+.skills-section .expertise-orbit-ring-two::after{left:calc(85.36% - 8px);top:calc(85.36% - 8px);box-shadow:0 0 8px 4px #f4ca69,0 0 24px 8px rgba(244,202,105,.6)}
+
+/* Third orbit around the logo, plus a faster icon orbit so all three read as moving */
+.skills-section .expertise-orbit::before{content:"";position:absolute;left:50%;top:50%;width:244px;height:244px;box-sizing:border-box;border-radius:50%;border:3px solid #ff5c7a;border-right-color:transparent;pointer-events:none;
+ background:radial-gradient(circle 8px at 50% 7px,#fff 45%,#ff5c7a 60%,transparent 100%);background-origin:border-box;animation:expertise-spin 5s linear infinite}
+.skills-section .orbit-services-rotator{animation-duration:36s!important}
+@media(max-width:760px){.skills-section .expertise-orbit::before{width:170px;height:170px}}
+.skills-section .expertise-orbit::before{inset:0!important;margin:auto!important;transform-origin:50% 50%;animation:third-orbit 5s linear infinite!important}
+@keyframes third-orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.skills-section .expertise-orbit-ring-one::after{content:none!important}

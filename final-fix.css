@@ -1,0 +1,52 @@
+@property --g{syntax:'<angle>';inherits:false;initial-value:0deg}
+/* Card light: one design for page cards and popup cards */
+html body .motion-rim{display:none!important}
+.glow-card{position:relative}
+html body .glow-card>.glow-rim{position:absolute!important;inset:0!important;margin:0!important;width:auto!important;height:auto!important;display:block!important;border-radius:inherit;padding:3px!important;box-sizing:border-box;pointer-events:none;z-index:8!important;opacity:0;
+ background:conic-gradient(from var(--g),var(--gold),#fff 10%,var(--teal) 22%,var(--gold) 50%,#fff 60%,var(--teal) 72%,var(--gold));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+html body .pricing-gold-panel>.glow-rim{padding:4px!important;background:conic-gradient(from var(--g),#0b2a6b,#fff 12%,#1769e0 25%,#0b2a6b 50%,#fff 62%,#1769e0 75%,#0b2a6b)}
+html body .glow-card:is(:hover,:focus-within,.rim-live,.card-touch){box-shadow:0 0 26px color-mix(in srgb,var(--teal) 55%,transparent)!important}
+html body .glow-card:is(:hover,:focus-within,.rim-live,.card-touch)>.glow-rim{opacity:1;animation:glow-turn 2.4s linear infinite}
+@keyframes glow-turn{to{--g:360deg}}
+/* Buttons: label always stays readable */
+@media(hover:hover){
+html body :is(#_x,.nav-cta,.home-btn,.service-open-hint,.process-open-hint,.reference-price+p,.reference-discuss-btn,.pricing-panel-btn,.text-link,.submit-btn,.btn,a[href="#services"]):not(nav a:not(.nav-cta)):not(footer a):hover,
+html body :is(#_x,.pricing-panel-btn,.btn,.home-btn,.nav-cta,.submit-btn,.reference-discuss-btn):hover *{visibility:visible!important;color:#06131f!important;-webkit-text-fill-color:#06131f!important}
+html body :is(#_x,.nav-cta,.home-btn,.service-open-hint,.process-open-hint,.reference-price+p,.reference-discuss-btn,.pricing-panel-btn,.text-link,.submit-btn,.btn,a[href="#services"]):hover::after{content:none!important}
+}
+/* Core Expertise: everything concentric, six icons 60deg apart on the outer ring */
+html body .skills-section .expertise-orbit{width:min(100%,600px)!important;height:auto!important;aspect-ratio:1;container-type:inline-size;margin:40px auto 70px!important}
+html body .skills-section .expertise-orbit .expertise-orbit-ring,html body .skills-section .expertise-orbit::before{position:absolute!important;inset:0!important;margin:auto!important;box-sizing:border-box;border-radius:50%!important;transform:none;animation:ring-turn 14s linear infinite!important}
+html body .skills-section .expertise-orbit .expertise-orbit-ring-one{width:80%!important;height:80%!important}
+html body .skills-section .expertise-orbit .expertise-orbit-ring-two{width:58%!important;height:58%!important;animation-duration:9s!important}
+html body .skills-section .expertise-orbit::before{width:41%!important;height:41%!important;animation-duration:5s!important}
+@keyframes ring-turn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+html body .skills-section .expertise-orbit .expertise-orbit-center{width:27cqw!important;height:27cqw!important}
+html body .skills-section .expertise-orbit .expertise-orbit-center img{width:70%!important;height:70%!important;max-height:70%!important}
+html body .skills-section .orbit-services-rotator{animation:ring-turn 36s linear infinite!important}
+html body .skills-section .orbit-services-rotator .orbit-service.core-skill-card{display:block!important;width:14cqw!important;height:14cqw!important;min-height:0!important;right:auto!important;bottom:auto!important;animation:node-turn 36s linear infinite!important;box-shadow:none!important}
+@keyframes node-turn{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
+html body .skills-section .orbit-service .video-ring{width:100%!important;height:100%!important;margin:0!important;animation:none!important;transform:none!important}
+html body .skills-section .orbit-service>b{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:23cqw;max-width:none!important;font-size:clamp(9px,2.2cqw,13px)!important}
+html body .skills-section .orbit-service>.glow-rim{display:none!important}
+html body .skills-section .orbit-service-1.orbit-service{left:50%!important;top:10%!important}
+html body .skills-section .orbit-service-2.orbit-service{left:84.64%!important;top:30%!important}
+html body .skills-section .orbit-service-3.orbit-service{left:84.64%!important;top:70%!important}
+html body .skills-section .orbit-service-4.orbit-service{left:50%!important;top:90%!important}
+html body .skills-section .orbit-service-5.orbit-service{left:15.36%!important;top:70%!important}
+html body .skills-section .orbit-service-6.orbit-service{left:15.36%!important;top:30%!important}
+@media(prefers-reduced-motion:reduce){html body .glow-card>.glow-rim,html body .skills-section .orbit-services-rotator,html body .skills-section .orbit-service.core-skill-card,html body .skills-section .expertise-orbit .expertise-orbit-ring,html body .skills-section .expertise-orbit::before{animation-play-state:paused!important}}
+html body .skills-section .orbit-service.core-skill-card{overflow:visible!important;contain:none!important;background:transparent!important}
+html body .skills-section .orbit-service.core-skill-card::before,html body .skills-section .orbit-service.core-skill-card::after{content:none!important}
+html body .skills-section .orbit-service>b{display:block!important;visibility:visible!important;opacity:1!important}
+@media(hover:hover){html body :is(#_x,.pricing-panel-btn,.btn,.home-btn,.nav-cta,.submit-btn,.reference-discuss-btn):is(:hover,:focus-visible),html body .pricing-gold-panel .pricing-panel-actions :is(#_x,.pricing-panel-btn,.audit-btn):hover{background:#38bdf8!important;border-color:#38bdf8!important;color:#06131f!important;-webkit-text-fill-color:#06131f!important;opacity:1!important;filter:none!important}}
+/* Orbit services: circle + name only, no square tile */
+html body .skills-section .orbit-service.core-skill-card:is(#_x,.orbit-service),html body .skills-section .orbit-service.core-skill-card:is(#_x,.orbit-service):is(:hover,:focus,.card-touch,.rim-live){background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+/* Same duration for orbit and counter-rotation, so names stay upright */
+html body .skills-section .expertise-orbit>.orbit-services-rotator.orbit-services-rotator{animation:ring-turn 42s linear infinite!important}
+html body .skills-section .expertise-orbit>.orbit-services-rotator>.orbit-service.core-skill-card{animation:node-turn 42s linear infinite!important}
+@media(prefers-reduced-motion:reduce){html body .skills-section .expertise-orbit>.orbit-services-rotator.orbit-services-rotator,html body .skills-section .expertise-orbit>.orbit-services-rotator>.orbit-service.core-skill-card{animation-play-state:paused!important}}
+/* Text lines and small boxes: room for the light */
+html body :is(.home-trust-line,#services .section-head>p,#process .section-head>p,#work .section-head>p,.skills-section .section-head>p,.about-section div:has(>span>small),.contact-points>span).glow-card{padding:10px 14px!important;border-radius:12px!important}
+html body .pricing-steps>div.glow-card>.glow-rim{background:conic-gradient(from var(--g),#0b2a6b,#fff 12%,#1769e0 25%,#0b2a6b 50%,#fff 62%,#1769e0 75%,#0b2a6b)}

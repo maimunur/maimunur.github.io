@@ -40,7 +40,7 @@
  ];;
  const modal=$('#projectModal');
  let activeProjectIndex=0;
- const openProject=(index)=>{activeProjectIndex=(index+projects.length)%projects.length;const p=projects[activeProjectIndex];$('#modalKicker').textContent='CASE STUDY 0'+(activeProjectIndex+1);$('#modalTitle').textContent=p.title;$('#modalNumbers').innerHTML=`<div><span>BEFORE</span><br><strong>${p.before}</strong></div><b style="color:var(--teal)">→</b><div><span>AFTER</span><br><strong>${p.after}</strong></div>`;$('#modalDescription').textContent=p.desc;const oldImg=$('#modalEvidence');if(oldImg)oldImg.remove();const evidence=document.createElement('img');evidence.id='modalEvidence';evidence.src=p.image;evidence.alt=p.alt;evidence.style='width:100%;height:auto;max-height:300px;object-fit:contain;background:#fff;margin:8px 0 18px';$('#modalDescription').after(evidence);const nextIndex=(activeProjectIndex+1)%projects.length;$('#modalNext').textContent='Next: Case Study 0'+(nextIndex+1)+' →';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
+ const openProject=(index)=>{activeProjectIndex=(index+projects.length)%projects.length;const p=projects[activeProjectIndex];$('#modalKicker').textContent='CASE STUDY 0'+(activeProjectIndex+1);$('#modalTitle').textContent=p.title;$('#modalNumbers').innerHTML=`<div><span>BEFORE</span><br><strong>${p.before}</strong></div><b style="color:var(--teal)">→</b><div><span>AFTER</span><br><strong>${p.after}</strong></div>`;$('#modalDescription').textContent=p.desc;const oldImg=$('#modalEvidence');if(oldImg)oldImg.remove();const evidence=document.createElement('img');evidence.id='modalEvidence';evidence.src=p.image;evidence.alt=p.alt;evidence.style='width:100%;height:auto;max-height:300px;object-fit:contain;background:#fff;margin:8px 0 18px';$('#modalDescription').after(evidence);const nextIndex=(activeProjectIndex+1)%projects.length;$('#modalNext').textContent='Up Next: Case Study 0'+(nextIndex+1)+' →';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
  $$('.project-card').forEach(card=>card.addEventListener('click',()=>openProject(Number(card.dataset.project))));
  $('#modalNext')?.addEventListener('click',()=>openProject(activeProjectIndex+1));
  const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''};$$('[data-close]').forEach(el=>el.addEventListener('click',closeModal));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closePackage();closeCustomService();closeService();closeProcess()}});$('#modalCta').addEventListener('click',closeModal);
@@ -82,7 +82,7 @@
   $('#coreExpertiseTitle').textContent=d.title; $('#coreExpertiseIntro').textContent=d.intro;
   const list=$('#coreExpertiseIncluded'); list.replaceChildren(...d.included.map(item=>{const li=document.createElement('li');li.textContent=item;return li;}));
   $('#coreExpertiseBestFor').textContent=d.best;
-  $('#coreExpertiseNext').textContent='Next: '+coreExpertiseDetails[(activeCoreExpertiseIndex+1)%coreExpertiseDetails.length].title+' →';
+  $('#coreExpertiseNext').textContent='Up Next: '+coreExpertiseDetails[(activeCoreExpertiseIndex+1)%coreExpertiseDetails.length].title+' →';
   const quote=$('#coreExpertiseQuote'); quote.onclick=()=>{
    const sel=$('#contactForm select[name=service]'); if(sel){const opt=[...sel.options].find(o=>o.text.toLowerCase().includes(d.title.toLowerCase())); if(opt)sel.value=opt.value;else sel.value='Other / not sure yet';}
    const msg=$('#contactForm textarea[name=message]'); if(msg)msg.value='I am interested in: '+d.title+'. Please share the scope and a quote.';
@@ -170,7 +170,7 @@
   };
   const next=$('#serviceModalNext');
   const nextIndex=(index+1)%serviceDetails.length;
-  next.textContent='Next: '+serviceDetails[nextIndex].title+' →';
+  next.textContent='Up Next: '+serviceDetails[nextIndex].title+' →';
   next.onclick=()=>openService(nextIndex);
   serviceModal.querySelector('.service-modal-panel').scrollTop=0;
   // Wait for the actual SERVICE OVERVIEW image in the popup to finish decoding,
@@ -202,7 +202,7 @@
  const processModal=$('#processModal');
  const closeProcess=()=>{processModal?.classList.remove('open');processModal?.setAttribute('aria-hidden','true');document.body.style.overflow=''};
  const processModalQuote=$('#processModalQuote'),processModalNext=$('#processModalNext');
- const openProcess=(index)=>{const d=processDetails[index];if(!d||!processModal)return;$('#processModalKicker').textContent='HOW I WORK · STAGE 0'+(index+1);$('#processModalTitle').textContent=d.title;$('#processModalIntro').textContent=d.intro;$('#processModalSteps').innerHTML=d.included.map(x=>'<li>'+x+'</li>').join('');$('#processModalBest').textContent=d.best;$('#processModalHow').textContent=d.how;$('#processModalInput').textContent=d.input;$('#processModalOutput').textContent=d.output;const proof=processProofs[d.proof];$('#processModalPortfolio').innerHTML='<div class="process-proof-head process-proof-head-compact"><a class="process-view-case-study" href="#work" data-process-proof="'+proof.project+'">VIEW CASE STUDY ↗</a></div>';const nextIndex=(index+1)%processDetails.length;processModalNext.textContent='Next: '+processDetails[nextIndex].title+' →';processModalNext.onclick=()=>openProcess(nextIndex);processModalQuote.href='#contact';processModalQuote.onclick=()=>{const sel=$('#contactForm select[name=service]');const preferred={0:'YouTube SEO — Channel Growth Strategy',1:'Keyword and search intent research',2:'Title & metadata optimization',3:'Video SEO audit'}[index];if(sel){const option=[...sel.options].find(o=>o.text.trim()===preferred);if(option)sel.value=option.value;}const msg=$('#contactForm textarea[name=message]');if(msg)msg.value='I would like a quote for '+d.title+'. Please share the scope, pricing and next steps.';closeProcess();};processModal.classList.add('open');processModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
+ const openProcess=(index)=>{const d=processDetails[index];if(!d||!processModal)return;$('#processModalKicker').textContent='HOW I WORK · STAGE 0'+(index+1);$('#processModalTitle').textContent=d.title;$('#processModalIntro').textContent=d.intro;$('#processModalSteps').innerHTML=d.included.map(x=>'<li>'+x+'</li>').join('');$('#processModalBest').textContent=d.best;$('#processModalHow').textContent=d.how;$('#processModalInput').textContent=d.input;$('#processModalOutput').textContent=d.output;const proof=processProofs[d.proof];$('#processModalPortfolio').innerHTML='<div class="process-proof-head process-proof-head-compact"><a class="process-view-case-study" href="#work" data-process-proof="'+proof.project+'">VIEW CASE STUDY ↗</a></div>';const nextIndex=(index+1)%processDetails.length;processModalNext.textContent='Up Next: '+processDetails[nextIndex].title+' →';processModalNext.onclick=()=>openProcess(nextIndex);processModalQuote.href='#contact';processModalQuote.onclick=()=>{const sel=$('#contactForm select[name=service]');const preferred={0:'YouTube SEO — Channel Growth Strategy',1:'Keyword and search intent research',2:'Title & metadata optimization',3:'Video SEO audit'}[index];if(sel){const option=[...sel.options].find(o=>o.text.trim()===preferred);if(option)sel.value=option.value;}const msg=$('#contactForm textarea[name=message]');if(msg)msg.value='I would like a quote for '+d.title+'. Please share the scope, pricing and next steps.';closeProcess();};processModal.classList.add('open');processModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
  $$('.process-step[data-process]').forEach(card=>{const activate=()=>openProcess(Number(card.dataset.process));card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}})});
  $('#processModalPortfolio')?.addEventListener('click',e=>{const link=e.target.closest('[data-process-proof]');if(!link)return;closeProcess();const projectCard=$('.project-card[data-project="'+link.dataset.processProof+'"]');projectCard?.scrollIntoView({behavior:'smooth',block:'center'});projectCard?.click();});
  $$('[data-process-close]').forEach(el=>el.addEventListener('click',closeProcess));
@@ -229,7 +229,7 @@
  const packageNext=$('#packageModalBudgetCta');
  let activePackageIndex=0;
  const packageNextIndex={0:1,1:2,2:0,3:4,4:5,5:3};
- const packageNextLabels={0:'Next: Basic Package→',1:'Next: Premium Package→',2:'Next: Trial Project→',3:'Next: Weekly→',4:'Next: Monthly→',5:'Next: Trial→'};
+ const packageNextLabels={0:'Up Next: Basic Package→',1:'Up Next: Premium Package→',2:'Up Next: Trial Project→',3:'Up Next: Weekly→',4:'Up Next: Monthly→',5:'Up Next: Trial→'};
  const closePackage=()=>{packageModal?.classList.remove('open');packageModal?.setAttribute('aria-hidden','true');document.body.style.overflow=''};
  const openPackage=(index)=>{
   const d=packageData[index];if(!d||!packageModal)return;
@@ -245,7 +245,7 @@
   content.append(meta,heading,list);
   if(d.branding){const subhead=document.createElement('h3');subhead.className='package-subhead';subhead.textContent='Channel Branding included';const brandingList=document.createElement('ul');d.branding.forEach(value=>{const li=document.createElement('li');li.textContent=value;brandingList.append(li)});content.append(subhead,brandingList)}
   $('#packageModalScope').textContent=d.note||'Have a specific budget or a bigger project? Prices are open to discussion.';
-  const cta=$('#packageModalCta');cta.textContent='Order Now ↗';cta.dataset.package=(index<3?'YouTube SEO — ':'Thumbnail Design — ')+d.title;
+  const cta=$('#packageModalCta');cta.textContent='Claim This Package ↗';cta.dataset.package=(index<3?'YouTube SEO — ':'Thumbnail Design — ')+d.title;
   if(packageNext){packageNext.textContent=packageNextLabels[index];packageNext.dataset.currentPackage=String(index)}
   packageModal.classList.add('open');packageModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
  };
@@ -289,8 +289,8 @@
   $('#customServiceModalScope').textContent=d.scope;
   const cta=$('#customServiceModalCta');
   cta.dataset.package=d.title+' — Custom Quote';
-  cta.textContent='Get a Quote ↗';
-  $('#customServiceModalNext').textContent=`Next: ${customServiceDetails[(activeCustomServiceIndex+1)%customServiceDetails.length].title} →`;
+  cta.textContent='Get My Quote ↗';
+  $('#customServiceModalNext').textContent=`Up Next: ${customServiceDetails[(activeCustomServiceIndex+1)%customServiceDetails.length].title} →`;
   customModal.classList.add('open');
   customModal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
