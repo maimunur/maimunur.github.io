@@ -165,7 +165,7 @@
     if(match)sel.value=match.value;
    }
    const msg=$('#contactForm textarea[name=message]');
-   if(msg)msg.value='I am interested in: '+d.title+'. Please share the next steps and a quote.';
+   if(msg)msg.value='Hi Maimunur, I\'d like your help with '+d.title+'. Could you share the next steps, timeline and a quote? My channel: ';
    closeService();
   };
   const next=$('#serviceModalNext');
@@ -367,4 +367,21 @@
     card.classList.add('card-touch');
     timer = setTimeout(() => { card.classList.remove('card-touch'); if(active === card) active = null; }, 700);
   }, {passive:true});
+})();
+
+/* Contact form: project message written automatically from the selected service.
+   Visitors can edit or delete it; text they wrote themselves is never overwritten. */
+(() => {
+ const form=document.getElementById('contactForm'); if(!form) return;
+ const sel=form.querySelector('select[name=service]'), msg=form.querySelector('textarea[name=message]'); if(!sel||!msg) return;
+ const names={'Keyword and search intent research':'Search Intent & Keyword Research','Title & metadata optimization':'Video Metadata Optimization','Channel SEO strategy':'Channel SEO & Content Positioning','SEO & content marketing':'SEO & Content Marketing'};
+ const ours=/^Hi Maimunur, I['’]d like your help [^\n]*?\. Could you share the next steps, timeline and a quote\? My channel:([\s\S]*)$/;
+ const older=/^(I am interested in:|I['’]m interested in:|I would like (?:to order|a quote for)) [^\n]*Please share [^\n]*\.$/;
+ const build=(v,tail)=>"Hi Maimunur, I'd like your help "+(/^other/i.test(v)?'finding the right service for my project':'with '+(names[v]||v))+'. Could you share the next steps, timeline and a quote? My channel:'+tail;
+ sel.addEventListener('change',()=>{
+  const cur=msg.value.trim(), m=ours.exec(msg.value);
+  if(!sel.value){ if((m&&!m[1].trim())||(!m&&older.test(cur))) msg.value=''; return; }
+  if(m) msg.value=build(sel.value,m[1]);
+  else if(!cur||older.test(cur)) msg.value=build(sel.value,' ');
+ });
 })();
