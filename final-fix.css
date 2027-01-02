@@ -50,3 +50,23 @@ html body .skills-section .expertise-orbit>.orbit-services-rotator>.orbit-servic
 /* Text lines and small boxes: room for the light */
 html body :is(.home-trust-line,#services .section-head>p,#process .section-head>p,#work .section-head>p,.skills-section .section-head>p,.about-section div:has(>span>small),.contact-points>span).glow-card{padding:10px 14px!important;border-radius:12px!important}
 html body .pricing-steps>div.glow-card>.glow-rim{background:conic-gradient(from var(--g),#0b2a6b,#fff 12%,#1769e0 25%,#0b2a6b 50%,#fff 62%,#1769e0 75%,#0b2a6b)}
+
+/* Text light: the glow fits the text itself, no stretched empty area (page + popups) */
+html body :is(.home-trust-line,.contact-points>span,.pricing-steps>div,.about-section div:has(>span>small),#services .section-head>p,#process .section-head>p,#work .section-head>p,.skills-section .section-head>p,.service-modal-columns>*,.process-modal-content>*,.package-detail-content>*,.modal-numbers>*).glow-card{width:fit-content!important;max-width:100%!important;justify-self:start!important}
+/* Popup text blocks have no padding: the light sits just outside the text, the text does not move */
+html body :is(.service-modal-columns>*:not(.service-best-column),.process-modal-content>*,.package-detail-content>*,.modal-numbers>*).glow-card{border-radius:12px!important}
+html body :is(.service-modal-columns>*:not(.service-best-column),.process-modal-content>*,.package-detail-content>*,.modal-numbers>*).glow-card>.glow-rim{inset:-8px -14px!important}
+
+/* Contact intro + FAQ heading: light fits the text, text stays in place */
+html body :is(.contact-copy>p,.faq-section .section-head>div).glow-card{width:fit-content!important;padding:10px 14px!important;margin-left:-14px!important;border-radius:12px!important}
+html body .contact-copy>p.glow-card{max-width:min(448px,calc(100% + 28px))!important}
+html body .faq-section .section-head>div.glow-card{max-width:calc(100% + 28px)!important}
+/* FAQ: space between the border light and the question / answer, nothing gets clipped */
+html body .faq-list details.glow-card{padding:18px 20px!important;height:auto!important;max-height:none!important;overflow:visible!important;border-radius:12px!important;overflow-wrap:anywhere}
+html body .faq-list summary{line-height:1.5}
+html body .faq-list summary::after{margin-left:12px;line-height:1}
+html body .faq-list details p{line-height:1.7;margin-bottom:0}
+/* Gold card steps: equal boxes, step 2 in the exact centre, equal gaps */
+html body .pricing-gold-panel .pricing-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,210px))!important;justify-content:center!important;gap:clamp(12px,4vw,48px)!important;text-align:center!important}
+html body .pricing-gold-panel .pricing-steps>div:is(#_x,div).glow-card{width:100%!important;max-width:none!important;justify-self:stretch!important}
+@media(max-width:680px){html body .pricing-gold-panel .pricing-steps{grid-template-columns:minmax(0,230px)!important;gap:10px!important}}
