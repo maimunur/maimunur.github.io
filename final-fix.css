@@ -70,3 +70,23 @@ html body .faq-list details p{line-height:1.7;margin-bottom:0}
 html body .pricing-gold-panel .pricing-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,210px))!important;justify-content:center!important;gap:clamp(12px,4vw,48px)!important;text-align:center!important}
 html body .pricing-gold-panel .pricing-steps>div:is(#_x,div).glow-card{width:100%!important;max-width:none!important;justify-self:stretch!important}
 @media(max-width:680px){html body .pricing-gold-panel .pricing-steps{grid-template-columns:minmax(0,230px)!important;gap:10px!important}}
+
+/* Section headings and intro text: one light around each text group */
+html body :is(.text-light,.section-head>div,.section-head>p).glow-card{box-sizing:border-box;width:fit-content!important;max-width:calc(100% + 28px)!important;padding:10px 14px!important;border-radius:12px!important}
+/* left-aligned groups: the text does not move */
+html body :is(.section-head>div,.about-copy>.text-light,.contact-copy>.text-light,.pricing-intro>.text-light,.pricing-subgroup>.text-light).glow-card{margin:-10px 0 -10px -14px!important}
+html body .about-copy>.text-light.glow-card{margin-bottom:8px!important}
+html body .contact-copy>.text-light.glow-card{margin-bottom:6px!important}
+/* centred group in the gold card */
+html body .pricing-gold-panel>.text-light.glow-card{margin-left:auto!important;margin-right:auto!important;margin-bottom:10px!important}
+html body .pricing-gold-panel>.pricing-panel-note{position:relative}
+html body .pricing-gold-panel>.pricing-panel-note.glow-card{box-sizing:border-box;padding:10px 14px!important;border-radius:12px!important;max-width:min(538px,100%)!important;width:fit-content!important;margin-left:auto!important;margin-right:auto!important}
+/* the blue rim is used on the gold card, so the light stays visible there */
+html body .pricing-gold-panel>:is(.text-light,.pricing-panel-note)>.glow-rim{background:conic-gradient(from var(--g),#0b2a6b,#fff 12%,#1769e0 25%,#0b2a6b 50%,#fff 62%,#1769e0 75%,#0b2a6b)}
+
+/* Button hover: sky blue and the label reads "Let's Go" (class is set in final-fix.js) */
+@media(hover:hover){
+html body .lets-go.lets-go:is(#_x,*):not(:disabled):hover{background:#38bdf8!important;border-color:#38bdf8!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+html body .lets-go.lets-go:is(#_x,*):not(:disabled):hover *,html body .lets-go.lets-go:is(#_x,*):not(:disabled):hover::before{visibility:hidden!important}
+html body .lets-go.lets-go:is(#_x,*):not(:disabled):hover::after{content:"Let's Go"!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;visibility:visible!important;opacity:1!important;transform:none!important;background:none!important;border:0!important;color:#06131f!important;-webkit-text-fill-color:#06131f!important;font-weight:700;white-space:nowrap;pointer-events:none}
+}
